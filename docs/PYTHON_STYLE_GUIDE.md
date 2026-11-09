@@ -23,7 +23,6 @@ Aturan tambahan:
 - Nama variabel harus deskriptif. Hindari `x`, `tmp`, `data2`, kecuali untuk loop singkat (`i`, `j`).
 - Variabel yang berisi nilai boolean harus berawalan `is_`, `has_`, `can_` (contoh: `is_active = True`).
 
-
 ## 4. Spasi dalam Ekspresi
 
 ```python
@@ -72,26 +71,4 @@ def cari_user(user_id: int) -> dict | None:
     ...
 ```
 
-## 7. Praktik Pemrograman yang Dianjurkan
-
-- Bandingkan dengan `None` memakai `is` / `is not`, bukan `==`.
-- Cek boolean/kosong secara langsung:
-  ```python
-  if items:        # benar
-  if len(items):   # hindari
-  ```
-- Jangan pakai mutable sebagai default argumen:
-  ```python
-  def tambah(item, daftar=None):
-      if daftar is None:
-          daftar = []
-  ```
-- Tangkap exception secara spesifik, jangan `except:` kosong:
-  ```python
-  try:
-      ...
-  except ValueError as e:
-      ...
-  ```
 - Gunakan f-string untuk memformat teks: `f"Halo, {nama}"`.
-- Gunakan `if __name__ == "__main__":` pada file yang bisa dijalankan langsung.
