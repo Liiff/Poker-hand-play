@@ -23,7 +23,7 @@ Aturan tambahan:
 - Nama variabel harus deskriptif. Hindari `x`, `tmp`, `data2`, kecuali untuk loop singkat (`i`, `j`).
 - Variabel yang berisi nilai boolean harus berawalan `is_`, `has_`, `can_` (contoh: `is_active = True`).
 
-## 4. Spasi dalam Ekspresi
+## 3. Spasi dalam Ekspresi
 
 ```python
 # Benar
@@ -41,7 +41,7 @@ data = { "nama" : "Budi" }
 - Tidak ada spasi sebelum `,` `:` `)` dan sesudah `(`.
 - Argumen keyword **tanpa** spasi: `fungsi(nama="Budi")`.
 
-## 5. Komentar dan Docstring
+## 4. Komentar dan Docstring
 
 - Komentar menjelaskan **kenapa**, bukan **apa** yang sudah jelas dari kode.
 - Komentar inline: minimal 2 spasi sebelum `#`, lalu 1 spasi setelahnya.
@@ -61,7 +61,7 @@ def hitung_diskon(harga: float, persen: float) -> float:
     return harga - (harga * persen / 100)
 ```
 
-## 6. Type Hint
+## 5. Type Hint
 
 - Gunakan type hint pada parameter dan return value fungsi.
 - Gunakan `Optional[...]` atau `X | None` untuk nilai yang boleh kosong.
