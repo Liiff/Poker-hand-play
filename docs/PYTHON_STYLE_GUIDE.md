@@ -41,27 +41,7 @@ data = { "nama" : "Budi" }
 - Tidak ada spasi sebelum `,` `:` `)` dan sesudah `(`.
 - Argumen keyword **tanpa** spasi: `fungsi(nama="Budi")`.
 
-## 4. Komentar dan Docstring
-
-- Komentar menjelaskan **kenapa**, bukan **apa** yang sudah jelas dari kode.
-- Komentar inline: minimal 2 spasi sebelum `#`, lalu 1 spasi setelahnya.
-- Semua modul, class, dan fungsi publik wajib punya docstring (`"""..."""`).
-
-```python
-def hitung_diskon(harga: float, persen: float) -> float:
-    """Hitung harga setelah diskon.
-
-    Args:
-        harga: Harga awal.
-        persen: Besar diskon dalam persen (0-100).
-
-    Returns:
-        Harga setelah dipotong diskon.
-    """
-    return harga - (harga * persen / 100)
-```
-
-## 5. Type Hint
+## 4. Type Hint
 
 - Gunakan type hint pada parameter dan return value fungsi.
 - Gunakan `Optional[...]` atau `X | None` untuk nilai yang boleh kosong.
