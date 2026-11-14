@@ -40,7 +40,7 @@ def tukar_kartu(hand: Hand, dek: Dek, indeks: list[int]) -> tuple[Hand, Dek]:
     raise NotImplementedError("tukar_kartu belum dikerjakan")
 
 
-def jumlah_kartu_ditukar(ranking: int) -> int:
+def tentukan_jumlah_tukar(ranking: int) -> int:
     """Tentukan berapa kartu yang ditukar bandar berdasarkan ranking hand-nya.
 
     Tabel (docs/GAME_DESIGN.md bagian 5):
@@ -53,7 +53,7 @@ def jumlah_kartu_ditukar(ranking: int) -> int:
     raise NotImplementedError("jumlah_kartu_ditukar belum dikerjakan")
 
 
-def pilih_kartu_dibuang(hand: Hand, jumlah: int) -> list[int]:
+def pilih_kartu_untuk_dibuang(hand: Hand, jumlah: int) -> list[int]:
     """Pilih kartu yang dibuang bandar: kartu tunggal terendah, bukan pembentuk kombo.
 
     Args:
@@ -67,7 +67,7 @@ def pilih_kartu_dibuang(hand: Hand, jumlah: int) -> list[int]:
     raise NotImplementedError("pilih_kartu_dibuang belum dikerjakan")
 
 
-def bandar_tukar(hand: Hand, dek: Dek) -> tuple[Hand, Dek]:
+def tukar_kartu_bandar(hand: Hand, dek: Dek) -> tuple[Hand, Dek]:
     """Penukaran otomatis oleh bandar.
 
     Merangkai evaluasi_hand, jumlah_kartu_ditukar, pilih_kartu_dibuang,

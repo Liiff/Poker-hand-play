@@ -5,10 +5,10 @@ Aturan modul ini:
 - Hasil ronde selalu salah satu dari "pemain", "bandar", atau "seri".
 """
 
-from game.tipe import Hasil, HasilEvaluasi
+from game.tipe import Pemenang, HasilPenilaian
 
 
-def bandingkan(hasil_pemain: HasilEvaluasi, hasil_bandar: HasilEvaluasi) -> Hasil:
+def bandingkan_hand(hasil_pemain: HasilPenilaian, hasil_bandar: HasilPenilaian) -> Pemenang:
     """Bandingkan dua hasil evaluasi hand.
 
     Args:
@@ -22,7 +22,7 @@ def bandingkan(hasil_pemain: HasilEvaluasi, hasil_bandar: HasilEvaluasi) -> Hasi
     raise NotImplementedError("bandingkan belum dikerjakan")
 
 
-def update_skor(skor_pemain: int, skor_bandar: int, hasil: Hasil) -> tuple[int, int]:
+def perbarui_skor(skor_pemain: int, skor_bandar: int, hasil: Pemenang) -> tuple[int, int]:
     """Tambah 1 poin untuk pemenang ronde. Seri tidak menambah skor siapa pun.
 
     Returns:
@@ -31,7 +31,7 @@ def update_skor(skor_pemain: int, skor_bandar: int, hasil: Hasil) -> tuple[int, 
     raise NotImplementedError("update_skor belum dikerjakan")
 
 
-def game_selesai(skor_pemain: int, skor_bandar: int, ronde: int) -> bool:
+def cek_game_selesai(skor_pemain: int, skor_bandar: int, ronde: int) -> bool:
     """Cek apakah game sudah berakhir.
 
     Args:
@@ -45,7 +45,7 @@ def game_selesai(skor_pemain: int, skor_bandar: int, ronde: int) -> bool:
     raise NotImplementedError("game_selesai belum dikerjakan")
 
 
-def pemenang_akhir(skor_pemain: int, skor_bandar: int) -> Hasil:
+def pemenang_akhir(skor_pemain: int, skor_bandar: int) -> Pemenang:
     """Tentukan pemenang akhir dari skor.
 
     Returns:

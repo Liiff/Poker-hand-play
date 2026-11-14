@@ -18,7 +18,7 @@ def buat_dek() -> Dek:
     raise NotImplementedError("buat_dek belum dikerjakan")
 
 
-def kocok(dek: Dek) -> Dek:
+def kocok_dek(dek: Dek) -> Dek:
     """Acak urutan dek.
 
     Args:
@@ -30,7 +30,7 @@ def kocok(dek: Dek) -> Dek:
     raise NotImplementedError("kocok belum dikerjakan")
 
 
-def bagi(dek: Dek, n: int) -> tuple[list[Kartu], Dek]:
+def bagi_kartu(dek: Dek, jumlah_kartu: int) -> tuple[list[Kartu], Dek]:
     """Ambil n kartu teratas dari dek.
 
     Args:
