@@ -9,10 +9,10 @@ Ranking: 9 Royal Flush, 8 Straight Flush, 7 Four of a Kind, 6 Full House,
 5 Flush, 4 Straight, 3 Three of a Kind, 2 Two Pair, 1 One Pair, 0 High Card.
 """
 
-from game.tipe import Hand, HasilEvaluasi
+from game.tipe import Hand, HasilPenilaian
 
 
-def hitung_kelompok(hand: Hand) -> tuple[list[int], list[int]]:
+def kelompokkan_nilai_kartu(hand: Hand) -> tuple[list[int], list[int]]:
     """Hitung kemunculan tiap nilai kartu, urut dari kelompok terpenting.
 
     Kelompok diurutkan berdasarkan (jumlah, nilai) dari besar ke kecil.
@@ -50,7 +50,7 @@ def cek_straight(hand: Hand) -> int | None:
     raise NotImplementedError("cek_straight belum dikerjakan")
 
 
-def evaluasi_hand(hand: Hand) -> HasilEvaluasi:
+def evaluasi_hand(hand: Hand) -> HasilPenilaian:
     """Tentukan ranking hand dan nilai pembandingnya.
 
     Merangkai hitung_kelompok, cek_flush, dan cek_straight.
@@ -65,7 +65,7 @@ def evaluasi_hand(hand: Hand) -> HasilEvaluasi:
     raise NotImplementedError("evaluasi_hand belum dikerjakan")
 
 
-def nama_kombo(ranking: int) -> str:
+def dapatkan_nama_kombo(ranking: int) -> str:
     """Ubah ranking menjadi teks untuk ditampilkan.
 
     Args:
