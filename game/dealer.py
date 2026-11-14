@@ -53,7 +53,7 @@ def tentukan_jumlah_tukar(ranking: int) -> int:
     raise NotImplementedError("jumlah_kartu_ditukar belum dikerjakan")
 
 
-def pilih_kartu_untuk_dibuang(hand: Hand, jumlah: int) -> list[int]:
+def pilih_kartu_untuk_dibuang(hand: Hand, jumlah_kartu: int) -> list[int]:
     """Pilih kartu yang dibuang bandar: kartu tunggal terendah, bukan pembentuk kombo.
 
     Args:
