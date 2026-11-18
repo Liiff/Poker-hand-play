@@ -5,6 +5,8 @@ Aturan modul ini:
 - TIDAK boleh mengubah argumen aslinya. Kembalikan list baru.
 """
 
+import random
+
 from game.tipe import Dek, Kartu
 
 
