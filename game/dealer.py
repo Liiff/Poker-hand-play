@@ -1,25 +1,21 @@
+"""Penukaran kartu: oleh pemain (validasi + penggantian) dan oleh bandar (otomatis).
+
+Aturan modul ini:
+- TIDAK boleh memakai print atau input.
+- TIDAK boleh mengubah argumen aslinya. Kembalikan list baru.
+- Indeks kartu selalu dimulai dari 0 (kartu ke-1 = indeks 0).
+"""
+
 from game.tipe import Dek, Hand
 
 
 def validasi_pilihan_tukar(teks: str) -> list[int] | None:
-    """Periksa input pemain untuk memilih kartu yang ditukar.
-
-    Valid jika: 1 atau 2 nomor, berupa angka, tidak ada yang sama, dan berada
-    di rentang 1-5. Contoh valid: "1 4". Contoh tidak valid: "", "1 2 3", "2 2",
-    "0", "6", "a".
-
-    Args:
-        teks: Teks mentah yang diketik pemain, nomor dipisah spasi.
-
-    Returns:
-        List indeks (mulai dari 0) terurut, contoh "1 4" -> [0, 3].
-        None jika input tidak valid.
-    """
+  
     bagian = teks.split()
 
     if not 1 <= len(bagian) <= 2:
         return None
-  
+
     if not all(b.isascii() and b.isdigit() for b in bagian):
         return None
 
@@ -35,16 +31,6 @@ def validasi_pilihan_tukar(teks: str) -> list[int] | None:
 
 
 def tukar_kartu(hand: Hand, dek: Dek, indeks: list[int]) -> tuple[Hand, Dek]:
-    """Ganti kartu pada indeks tertentu dengan kartu teratas dari dek.
-
-    Args:
-        hand: Hand lama. Tidak boleh diubah.
-        dek: Dek sisa. Tidak boleh diubah.
-        indeks: Indeks kartu yang diganti (mulai dari 0).
-
-    Returns:
-        Tuple (hand_baru, dek_sisa). Posisi kartu yang tidak diganti tetap.
-    """
     if len(set(indeks)) != len(indeks):
         raise ValueError("indeks tidak boleh kembar")
     if any(not 0 <= i < len(hand) for i in indeks):
@@ -63,21 +49,39 @@ def tukar_kartu(hand: Hand, dek: Dek, indeks: list[int]) -> tuple[Hand, Dek]:
     return hand_baru, dek_sisa
 
 
+
 def tentukan_jumlah_tukar(ranking: int) -> int:
-    """Tentukan berapa kartu yang ditukar bandar berdasarkan ranking hand-nya.
-
-    Tabel (docs/GAME_DESIGN.md bagian 5):
-    High Card (0) -> 2, One Pair (1) -> 2, Two Pair (2) -> 1,
-    Three of a Kind (3) -> 2, Straight ke atas (4-9) -> 0.
-
-    Returns:
-        0, 1, atau 2.
-    """
     if not 0 <= ranking <= 9:
         raise ValueError(f"ranking harus 0-9, bukan {ranking}")
 
-    if ranking in (0, 1, 3):   
+    if ranking in (0, 1, 3):  
         return 2
-    if ranking == 2:          
+    if ranking == 2:           
         return 1
-    return 0                  
+    return 0      
+
+
+def pilih_kartu_untuk_dibuang(hand: Hand, jumlah_kartu: int) -> list[int]:
+    """Pilih kartu yang dibuang bandar: kartu tunggal terendah, bukan pembentuk kombo.
+
+    Args:
+        hand: Hand bandar.
+        jumlah: Jumlah kartu yang akan dibuang (hasil jumlah_kartu_ditukar).
+
+    Returns:
+        List indeks (mulai dari 0) kartu yang dibuang. Kartu yang ikut membentuk
+        pair, three, atau four of a kind tidak boleh dipilih.
+    """
+    raise NotImplementedError("pilih_kartu_dibuang belum dikerjakan")
+
+
+def tukar_kartu_bandar(hand: Hand, dek: Dek) -> tuple[Hand, Dek]:
+    """Penukaran otomatis oleh bandar.
+
+    Merangkai evaluasi_hand, jumlah_kartu_ditukar, pilih_kartu_dibuang,
+    dan tukar_kartu. Jika jumlah yang ditukar 0, hand dikembalikan apa adanya.
+
+    Returns:
+        Tuple (hand_baru, dek_sisa).
+    """
+    raise NotImplementedError("bandar_tukar belum dikerjakan")
