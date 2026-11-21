@@ -17,7 +17,8 @@ def buat_dek() -> Dek:
         List 52 tuple (nilai, suit). Nilai 2-14 (J=11, Q=12, K=13, A=14),
         suit salah satu dari "♠", "♥", "♦", "♣". Tidak ada kartu ganda.
     """
-    raise NotImplementedError("buat_dek belum dikerjakan")
+    # TODO
+    raise NotImplementedError
 
 
 def kocok_dek(dek: Dek) -> Dek:
@@ -29,17 +30,19 @@ def kocok_dek(dek: Dek) -> Dek:
     Returns:
         Dek BARU dengan isi yang sama, urutan teracak.
     """
-    raise NotImplementedError("kocok belum dikerjakan")
+    # TODO
+    raise NotImplementedError
 
 
 def bagi_kartu(dek: Dek, jumlah_kartu: int) -> tuple[list[Kartu], Dek]:
-    """Ambil n kartu teratas dari dek.
+    """Ambil sejumlah kartu teratas dari dek.
 
     Args:
         dek: Dek sumber. Tidak boleh diubah.
-        n: Jumlah kartu yang diambil.
+        jumlah_kartu: Jumlah kartu yang diambil.
 
     Returns:
-        Tuple (kartu_yang_diambil, dek_sisa). Contoh bagi(dek, 5) -> (hand, sisa).
+        Tuple (kartu_yang_diambil, dek_sisa). Contoh bagi_kartu(dek, 3) -> (komunitas, sisa).
     """
-    raise NotImplementedError("bagi belum dikerjakan")
+    # TODO
+    raise NotImplementedError

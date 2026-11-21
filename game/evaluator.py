@@ -3,13 +3,20 @@
 Aturan modul ini:
 - TIDAK boleh memakai print atau input.
 - Hasil evaluasi_hand berupa tuple (ranking, [nilai_pembanding]) sehingga dua hasil
-  bisa dibandingkan langsung dengan > dan ==. Lihat docs/GAME_DESIGN.md bagian 4.
+  bisa dibandingkan langsung dengan > dan ==.
 
-Ranking: 9 Royal Flush, 8 Straight Flush, 7 Four of a Kind, 6 Full House,
-5 Flush, 4 Straight, 3 Three of a Kind, 2 Two Pair, 1 One Pair, 0 High Card.
+Hanya ada 6 ranking:
+5 Flush, 4 Straight, 3 Three of a Kind, 2 Two Pair, 1 Pair, 0 High Card.
+
+Kombinasi di luar daftar tidak ada. Hand yang secara fisik lebih kuat dihitung
+sebagai ranking tertinggi yang masih memenuhi syarat:
+- Full House dan Four of a Kind -> Three of a Kind
+- Straight Flush dan Royal Flush -> Flush
 """
 
 from game.tipe import Hand, HasilPenilaian
+
+NAMA_KOMBO = ["High Card", "Pair", "Two Pair", "Three of a Kind", "Straight", "Flush"]
 
 
 def kelompokkan_nilai_kartu(hand: Hand) -> tuple[list[int], list[int]]:
@@ -25,7 +32,8 @@ def kelompokkan_nilai_kartu(hand: Hand) -> tuple[list[int], list[int]]:
         tiap kelompok dengan urutan yang sama.
         Contoh hand 9 9 A K 5 -> ([2, 1, 1, 1], [9, 14, 13, 5]).
     """
-    raise NotImplementedError("hitung_kelompok belum dikerjakan")
+    # TODO
+    raise NotImplementedError
 
 
 def cek_flush(hand: Hand) -> bool:
@@ -34,7 +42,8 @@ def cek_flush(hand: Hand) -> bool:
     Returns:
         True jika semua suit sama, selain itu False.
     """
-    raise NotImplementedError("cek_flush belum dikerjakan")
+    # TODO
+    raise NotImplementedError
 
 
 def cek_straight(hand: Hand) -> int | None:
@@ -47,31 +56,43 @@ def cek_straight(hand: Hand) -> int | None:
         Nilai kartu tertinggi dari straight (10-J-Q-K-A -> 14, A-2-3-4-5 -> 5),
         atau None jika bukan straight.
     """
-    raise NotImplementedError("cek_straight belum dikerjakan")
+    # TODO
+    raise NotImplementedError
 
 
 def evaluasi_hand(hand: Hand) -> HasilPenilaian:
     """Tentukan ranking hand dan nilai pembandingnya.
 
-    Merangkai hitung_kelompok, cek_flush, dan cek_straight.
+    Merangkai kelompokkan_nilai_kartu, cek_flush, dan cek_straight.
 
     Args:
-        hand: 5 kartu.
+        hand: 5 kartu (2 kartu pribadi + 3 kartu komunitas).
 
     Returns:
-        (ranking, [nilai_pembanding]) sesuai tabel di docs/GAME_DESIGN.md bagian 4.
+        (ranking, [nilai_pembanding]):
+        - Flush (5)           -> 5 nilai urut besar ke kecil
+        - Straight (4)        -> [nilai tertinggi]
+        - Three of a Kind (3) -> [nilai tiga kartu, dua kartu sisa besar ke kecil]
+        - Two Pair (2)        -> [pair besar, pair kecil, kicker]
+        - Pair (1)            -> [pair, tiga kicker besar ke kecil]
+        - High Card (0)       -> 5 nilai urut besar ke kecil
         Contoh 9 9 A K 5 -> (1, [9, 14, 13, 5]).
     """
-    raise NotImplementedError("evaluasi_hand belum dikerjakan")
+    # TODO
+    raise NotImplementedError
 
 
 def dapatkan_nama_kombo(ranking: int) -> str:
     """Ubah ranking menjadi teks untuk ditampilkan.
 
     Args:
-        ranking: Angka 0-9.
+        ranking: Angka 0-5.
 
     Returns:
-        Nama kombo, contoh 1 -> "One Pair", 9 -> "Royal Flush".
+        Nama kombo, contoh 1 -> "Pair", 5 -> "Flush".
+
+    Raises:
+        ValueError: Jika ranking di luar 0-5.
     """
-    raise NotImplementedError("nama_kombo belum dikerjakan")
+    # TODO
+    raise NotImplementedError

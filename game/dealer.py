@@ -1,87 +1,73 @@
-"""Penukaran kartu: oleh pemain (validasi + penggantian) dan oleh bandar (otomatis).
+"""Penukaran kartu pribadi: oleh Player (validasi + penggantian) dan oleh CPU (otomatis).
 
 Aturan modul ini:
 - TIDAK boleh memakai print atau input.
 - TIDAK boleh mengubah argumen aslinya. Kembalikan list baru.
-- Indeks kartu selalu dimulai dari 0 (kartu ke-1 = indeks 0).
+- Indeks kartu selalu dimulai dari 0 (kartu pribadi ke-1 = indeks 0).
+- Yang boleh ditukar hanya kartu pribadi, dengan kartu dari dek. Kartu komunitas
+  (dipegang bandar) tidak pernah ditukar.
 """
 
-from game.tipe import Dek, Hand
+from game.evaluator import evaluasi_hand
+from game.tipe import Dek, KartuKomunitas, KartuPribadi
 
 
-def validasi_pilihan_tukar(teks: str) -> list[int] | None:
-  
-    bagian = teks.split()
+def tukar_kartu(pribadi: KartuPribadi, dek: Dek, indeks: list[int]) -> tuple[KartuPribadi, Dek]:
+    """Ganti kartu pribadi pada indeks tertentu dengan kartu teratas dari dek.
 
-    if not 1 <= len(bagian) <= 2:
-        return None
+    Args:
+        pribadi: Kartu pribadi lama. Tidak boleh diubah.
+        dek: Dek sisa. Tidak boleh diubah.
+        indeks: Indeks kartu pribadi yang diganti (mulai dari 0).
 
-    if not all(b.isascii() and b.isdigit() for b in bagian):
-        return None
-
-    nomor = [int(b) for b in bagian]
-
-    if any(not 1 <= n <= 5 for n in nomor):
-        return None
-
-    if len(set(nomor)) != len(nomor):
-        return None
-
-    return sorted(n - 1 for n in nomor)
-
-
-def tukar_kartu(hand: Hand, dek: Dek, indeks: list[int]) -> tuple[Hand, Dek]:
-    if len(set(indeks)) != len(indeks):
-        raise ValueError("indeks tidak boleh kembar")
-    if any(not 0 <= i < len(hand) for i in indeks):
-        raise ValueError("indeks di luar rentang hand")
-    if len(dek) < len(indeks):
-        raise ValueError("kartu di dek tidak cukup")
-
-    kartu_baru = dek[: len(indeks)]
-    dek_sisa = list(dek[len(indeks):])
-
-    hand_baru = list(hand)
-    for urutan in range(len(indeks)):
-        posisi = indeks[urutan]
-        hand_baru[posisi] = kartu_baru[urutan]
-
-    return hand_baru, dek_sisa
-
+    Returns:
+        Tuple (pribadi_baru, dek_sisa). Posisi kartu yang tidak diganti tetap.
+    """
+    # TODO
+    raise NotImplementedError
 
 
 def tentukan_jumlah_tukar(ranking: int) -> int:
-    if not 0 <= ranking <= 9:
-        raise ValueError(f"ranking harus 0-9, bukan {ranking}")
+    """Tentukan berapa kartu pribadi yang ingin ditukar CPU berdasarkan ranking hand-nya.
 
-    if ranking in (0, 1, 3):  
-        return 2
-    if ranking == 2:           
-        return 1
-    return 0      
+    Tabel: High Card (0) -> 2, Pair (1) -> 2, Two Pair (2) -> 1,
+    Three of a Kind (3), Straight (4), Flush (5) -> 0.
+
+    Returns:
+        0, 1, atau 2.
+    """
+    # TODO
+    raise NotImplementedError
 
 
-def pilih_kartu_untuk_dibuang(hand: Hand, jumlah_kartu: int) -> list[int]:
-    """Pilih kartu yang dibuang bandar: kartu tunggal terendah, bukan pembentuk kombo.
+def pilih_kartu_untuk_dibuang(pribadi: KartuPribadi, komunitas: KartuKomunitas, jumlah: int) -> list[int]:
+    """Pilih kartu pribadi yang dibuang CPU: yang tunggal dan terendah.
+
+    Kartu pribadi yang nilainya sama dengan kartu lain di hand (pribadi atau
+    komunitas) ikut membentuk pair/three, jadi tidak boleh dibuang.
 
     Args:
-        hand: Hand bandar.
-        jumlah: Jumlah kartu yang akan dibuang (hasil jumlah_kartu_ditukar).
+        pribadi: Kartu pribadi CPU.
+        komunitas: Kartu komunitas yang dipegang bandar.
+        jumlah: Jumlah kartu yang ingin dibuang (hasil tentukan_jumlah_tukar).
 
     Returns:
-        List indeks (mulai dari 0) kartu yang dibuang. Kartu yang ikut membentuk
-        pair, three, atau four of a kind tidak boleh dipilih.
+        List indeks kartu pribadi (mulai dari 0) yang dibuang, terurut. Bisa lebih
+        pendek dari `jumlah`, atau kosong, jika kartu tunggalnya kurang.
     """
-    raise NotImplementedError("pilih_kartu_dibuang belum dikerjakan")
+    # TODO
+    raise NotImplementedError
 
 
-def tukar_kartu_bandar(hand: Hand, dek: Dek) -> tuple[Hand, Dek]:
-    """Penukaran otomatis oleh bandar.
+def tukar_kartu_cpu(pribadi: KartuPribadi, komunitas: KartuKomunitas, dek: Dek) -> tuple[KartuPribadi, Dek]:
+    """Penukaran otomatis oleh CPU.
 
-    Merangkai evaluasi_hand, jumlah_kartu_ditukar, pilih_kartu_dibuang,
-    dan tukar_kartu. Jika jumlah yang ditukar 0, hand dikembalikan apa adanya.
+    Merangkai evaluasi_hand, tentukan_jumlah_tukar, pilih_kartu_untuk_dibuang,
+    dan tukar_kartu. Jika tidak ada kartu yang perlu ditukar, kartu dikembalikan
+    apa adanya (CPU memilih Stand).
 
     Returns:
-        Tuple (hand_baru, dek_sisa).
+        Tuple (pribadi_baru, dek_sisa).
     """
-    raise NotImplementedError("bandar_tukar belum dikerjakan")
+    # TODO
+    raise NotImplementedError
