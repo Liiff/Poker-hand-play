@@ -9,10 +9,10 @@ Aturan modul ini:
 """
 
 from game.evaluator import evaluasi_hand
-from game.tipe import Dek, KartuKomunitas, KartuPribadi
+from game.tipe import Dek, KartuKomunitas, KartuPemain
 
 
-def tukar_kartu(pribadi: KartuPribadi, dek: Dek, indeks: list[int]) -> tuple[KartuPribadi, Dek]:
+def tukar_kartu(kartu_pemain: KartuPemain, dek: Dek, indeks: list[int]) -> tuple[KartuPemain, Dek]:
     """Ganti kartu pribadi pada indeks tertentu dengan kartu teratas dari dek.
 
     Args:
@@ -40,7 +40,7 @@ def tentukan_jumlah_tukar(ranking: int) -> int:
     raise NotImplementedError
 
 
-def pilih_kartu_untuk_dibuang(pribadi: KartuPribadi, komunitas: KartuKomunitas, jumlah: int) -> list[int]:
+def pilih_kartu_untuk_dibuang(kartu_pemain: KartuPemain, komunitas: KartuKomunitas, jumlah: int) -> list[int]:
     """Pilih kartu pribadi yang dibuang CPU: yang tunggal dan terendah.
 
     Kartu pribadi yang nilainya sama dengan kartu lain di hand (pribadi atau
@@ -59,7 +59,7 @@ def pilih_kartu_untuk_dibuang(pribadi: KartuPribadi, komunitas: KartuKomunitas, 
     raise NotImplementedError
 
 
-def tukar_kartu_cpu(pribadi: KartuPribadi, komunitas: KartuKomunitas, dek: Dek) -> tuple[KartuPribadi, Dek]:
+def tukar_kartu_cpu(kartu_pemain: KartuPemain, komunitas: KartuKomunitas, dek: Dek) -> tuple[KartuPemain, Dek]:
     """Penukaran otomatis oleh CPU.
 
     Merangkai evaluasi_hand, tentukan_jumlah_tukar, pilih_kartu_untuk_dibuang,
