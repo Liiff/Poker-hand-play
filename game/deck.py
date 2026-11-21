@@ -17,8 +17,9 @@ def buat_dek() -> Dek:
         List 52 tuple (nilai, suit). Nilai 2-14 (J=11, Q=12, K=13, A=14),
         suit salah satu dari "♠", "♥", "♦", "♣". Tidak ada kartu ganda.
     """
-    # TODO
-    raise NotImplementedError
+    dek = [(nilai, suit) for suit in ["♠️", "♥️", "♣️", "♦️"] for nilai in range(2, 15)]
+
+    return dek
 
 
 def kocok_dek(dek: Dek) -> Dek:
@@ -30,8 +31,10 @@ def kocok_dek(dek: Dek) -> Dek:
     Returns:
         Dek BARU dengan isi yang sama, urutan teracak.
     """
-    # TODO
-    raise NotImplementedError
+    dek_kocok = dek.copy()
+    random.shuffle(dek_kocok)
+
+    return dek_kocok
 
 
 def bagi_kartu(dek: Dek, jumlah_kartu: int) -> tuple[list[Kartu], Dek]:
@@ -44,5 +47,9 @@ def bagi_kartu(dek: Dek, jumlah_kartu: int) -> tuple[list[Kartu], Dek]:
     Returns:
         Tuple (kartu_yang_diambil, dek_sisa). Contoh bagi_kartu(dek, 3) -> (komunitas, sisa).
     """
-    # TODO
-    raise NotImplementedError
+    dek_sisa = dek.copy()
+    hand = dek_sisa[:jumlah_kartu]
+    del dek_sisa[:jumlah_kartu]
+
+    return hand, dek_sisa
+    
