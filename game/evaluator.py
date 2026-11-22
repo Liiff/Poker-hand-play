@@ -32,8 +32,16 @@ def kelompokkan_nilai_kartu(hand: Hand) -> tuple[list[int], list[int]]:
         tiap kelompok dengan urutan yang sama.
         Contoh hand 9 9 A K 5 -> ([2, 1, 1, 1], [9, 14, 13, 5]).
     """
-    # TODO
-    raise NotImplementedError
+    frekuensi = {}
+    for nilai, _ in hand:
+        frekuensi[nilai] = frekuensi.get(nilai, 0) + 1
+
+    kelompok = [(jumlah, nilai) for nilai, jumlah in frekuensi.items()]
+    kelompok.sort(reverse=True)
+
+    pola = [jumlah for jumlah, _ in kelompok]
+    urut = [nilai for _, nilai in kelompok]
+    return pola, urut
 
 
 def cek_flush(hand: Hand) -> bool:
@@ -54,8 +62,15 @@ def cek_straight(hand: Hand) -> int | None:
         Nilai kartu tertinggi dari straight (10-J-Q-K-A -> 14, A-2-3-4-5 -> 5),
         atau None jika bukan straight.
     """
-    # TODO
-    raise NotImplementedError
+    sorted_value = sorted(nilai for nilai, _ in hand)
+
+    if len(set(sorted_value)) !=  len(sorted_value):
+        return None
+    if sorted_value == [2, 3, 4, 5, 14]:
+        return 5
+    if sorted_value[-1] - sorted_value[0] == 4:
+        return sorted_value[-1]
+    return None
 
 
 def evaluasi_hand(hand: Hand) -> HasilPenilaian:
