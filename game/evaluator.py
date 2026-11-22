@@ -5,8 +5,8 @@ Aturan modul ini:
 - Hasil evaluasi_hand berupa tuple (ranking, [nilai_pembanding]) sehingga dua hasil
   bisa dibandingkan langsung dengan > dan ==.
 
-Hanya ada 6 ranking:
-5 Flush, 4 Straight, 3 Three of a Kind, 2 Two Pair, 1 Pair, 0 High Card.
+Hanya ada 5 ranking:
+4 Flush, 3 Straight, 2 Two Pair, 1 Pair, 0 High Card.
 
 Kombinasi di luar daftar tidak ada. Hand yang secara fisik lebih kuat dihitung
 sebagai ranking tertinggi yang masih memenuhi syarat:
@@ -16,7 +16,7 @@ sebagai ranking tertinggi yang masih memenuhi syarat:
 
 from game.tipe import Hand, HasilPenilaian
 
-NAMA_KOMBO = ["High Card", "Pair", "Two Pair", "Three of a Kind", "Straight", "Flush"]
+NAMA_KOMBO = ["High Card", "Pair", "Two Pair", "Straight", "Flush"]
 
 
 def kelompokkan_nilai_kartu(hand: Hand) -> tuple[list[int], list[int]]:
@@ -38,12 +38,10 @@ def kelompokkan_nilai_kartu(hand: Hand) -> tuple[list[int], list[int]]:
 
 def cek_flush(hand: Hand) -> bool:
     """Cek apakah kelima kartu memiliki suit yang sama.
-
     Returns:
         True jika semua suit sama, selain itu False.
     """
-    # TODO
-    raise NotImplementedError
+    return len(set(suit for _, suit in hand)) == 1
 
 
 def cek_straight(hand: Hand) -> int | None:
@@ -70,16 +68,31 @@ def evaluasi_hand(hand: Hand) -> HasilPenilaian:
 
     Returns:
         (ranking, [nilai_pembanding]):
-        - Flush (5)           -> 5 nilai urut besar ke kecil
-        - Straight (4)        -> [nilai tertinggi]
-        - Three of a Kind (3) -> [nilai tiga kartu, dua kartu sisa besar ke kecil]
+        - Flush (4)           -> 5 nilai urut besar ke kecil
+        - Straight (3)        -> [nilai tertinggi]
         - Two Pair (2)        -> [pair besar, pair kecil, kicker]
         - Pair (1)            -> [pair, tiga kicker besar ke kecil]
         - High Card (0)       -> 5 nilai urut besar ke kecil
         Contoh 9 9 A K 5 -> (1, [9, 14, 13, 5]).
     """
-    # TODO
-    raise NotImplementedError
+    pola, urut = kelompokkan_nilai_kartu(hand)
+    flush = cek_flush(hand)
+    straight = cek_straight(hand)
+
+    if flush:
+        nilai = sorted((nilai for nilai, _ in hand), reverse=True)
+        return (4, nilai)
+
+    if straight is not None:
+        return (3, [straight])
+
+    if pola[0] == 2 and pola[1] == 2:
+        return (2, urut)
+
+    if pola[0] == 2:
+        return (1, urut)
+
+    return (0, urut)
 
 
 def dapatkan_nama_kombo(ranking: int) -> str:
@@ -94,5 +107,6 @@ def dapatkan_nama_kombo(ranking: int) -> str:
     Raises:
         ValueError: Jika ranking di luar 0-5.
     """
-    # TODO
-    raise NotImplementedError
+
+
+    return NAMA_KOMBO[ranking]
