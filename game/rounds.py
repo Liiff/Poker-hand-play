@@ -1,10 +1,8 @@
 """Aturan ronde dan skor.
-
 Aturan modul ini:
-- TIDAK boleh memakai print atau input.
-- Hasil ronde selalu salah satu dari "pemain", "cpu", atau "seri".
+TIDAK boleh memakai print atau input.
+Hasil ronde selalu salah satu dari "pemain", "cpu", atau "seri".
 """
-
 from game.tipe import HasilPenilaian, Pemenang
 
 
@@ -19,8 +17,12 @@ def bandingkan_hand(hasil_pemain: HasilPenilaian, hasil_cpu: HasilPenilaian) -> 
         "pemain" jika hand pemain lebih tinggi, "cpu" jika hand CPU lebih
         tinggi, "seri" jika keduanya sama persis.
     """
-    # TODO
-    raise NotImplementedError
+    # Python membandingkan tuple secara berurutan: ranking dulu, baru list pembanding.
+    if hasil_pemain > hasil_cpu:
+        return "pemain"
+    if hasil_cpu > hasil_pemain:
+        return "cpu"
+    return "seri"
 
 
 def perbarui_skor(skor_pemain: int, skor_cpu: int, hasil: Pemenang) -> tuple[int, int]:
@@ -29,8 +31,11 @@ def perbarui_skor(skor_pemain: int, skor_cpu: int, hasil: Pemenang) -> tuple[int
     Returns:
         Tuple (skor_pemain_baru, skor_cpu_baru).
     """
-    # TODO
-    raise NotImplementedError
+    if hasil == "pemain":
+        return skor_pemain + 1, skor_cpu
+    if hasil == "cpu":
+        return skor_pemain, skor_cpu + 1
+    return skor_pemain, skor_cpu
 
 
 def cek_game_selesai(skor_pemain: int, skor_cpu: int, ronde: int) -> bool:
@@ -44,8 +49,7 @@ def cek_game_selesai(skor_pemain: int, skor_cpu: int, ronde: int) -> bool:
     Returns:
         True jika ada yang mencapai 2 poin, atau 3 ronde sudah dimainkan.
     """
-    # TODO
-    raise NotImplementedError
+    return skor_pemain >= 2 or skor_cpu >= 2 or ronde >= 3
 
 
 def pemenang_akhir(skor_pemain: int, skor_cpu: int) -> Pemenang:
@@ -55,5 +59,8 @@ def pemenang_akhir(skor_pemain: int, skor_cpu: int) -> Pemenang:
         "pemain" jika skor pemain lebih banyak, "cpu" jika skor CPU lebih
         banyak, "seri" jika skor sama.
     """
-    # TODO
-    raise NotImplementedError
+    if skor_pemain > skor_cpu:
+        return "pemain"
+    if skor_cpu > skor_pemain:
+        return "cpu"
+    return "seri"
