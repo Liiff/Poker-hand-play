@@ -45,7 +45,7 @@ def pilih_kartu_untuk_dibuang(kartu_pemain: KartuPemain, komunitas: KartuKomunit
     if jumlah_kartu_dibuang == 0:
         return []
 
-    jumlah_kemunculan: dict[int, int] = {}
+    jumlah_kemunculan = {}
     for nilai, _ in kartu_pemain + komunitas:
         jumlah_kemunculan[nilai] = jumlah_kemunculan.get(nilai, 0) + 1
 
@@ -54,7 +54,7 @@ def pilih_kartu_untuk_dibuang(kartu_pemain: KartuPemain, komunitas: KartuKomunit
         for indeks, (nilai, _) in enumerate(kartu_pemain)
         if jumlah_kemunculan[nilai] == 1
     ]
-    kartu_tunggal.sort(key=lambda kartu: (kartu[0], kartu[1]))
+    kartu_tunggal.sort()
     indeks_dibuang = [indeks for _, indeks in kartu_tunggal[:jumlah_kartu_dibuang]]
     return sorted(indeks_dibuang)
 
@@ -68,9 +68,10 @@ def tukar_kartu_cpu(kartu_pemain: KartuPemain, komunitas: KartuKomunitas, dek: D
         return kartu_pemain.copy(), dek.copy()
 
     indeks_dibuang = pilih_kartu_untuk_dibuang(
-        kartu_pemain, 
-        jumlah_kartu, 
-        komunitas
+        kartu_pemain,
+        komunitas, 
+        jumlah_kartu 
+        
     )
 
     if not indeks_dibuang:
