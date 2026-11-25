@@ -23,8 +23,14 @@ def tukar_kartu(kartu_pemain: KartuPemain, dek: Dek, indeks: list[int]) -> tuple
     Returns:
         Tuple (pribadi_baru, dek_sisa). Posisi kartu yang tidak diganti tetap.
     """
-    # TODO
-    raise NotImplementedError
+    kartu_baru = list(kartu_pemain)
+    dek_sisa = list(dek)
+
+    for i in indeks:
+        kartu_baru[i] = dek_sisa.pop(0)
+
+    return kartu_baru, dek_sisa
+
 
 
 def tentukan_jumlah_tukar(ranking: int) -> int:
@@ -36,8 +42,12 @@ def tentukan_jumlah_tukar(ranking: int) -> int:
     Returns:
         0, 1, atau 2.
     """
-    # TODO
-    raise NotImplementedError
+    if ranking == 0 or ranking == 1:
+        return 2
+    elif ranking == 2:
+        return 1
+    else:
+        return 0
 
 
 def pilih_kartu_untuk_dibuang(kartu_pemain: KartuPemain, komunitas: KartuKomunitas, jumlah: int) -> list[int]:
