@@ -101,10 +101,10 @@ def evaluasi_hand(hand: Hand) -> HasilPenilaian:
     if straight is not None:
         return (3, [straight])
 
-    if pola[0] == 2 and pola[1] == 2:
+    if pola[0] == 4 or (pola[0] >= 2 and pola[1] >= 2):
         return (2, urut)
 
-    if pola[0] == 2:
+    if pola[0] >= 2:
         return (1, urut)
 
     return (0, urut)
