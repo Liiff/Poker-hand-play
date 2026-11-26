@@ -1,122 +1,74 @@
-"""Game poker hand play sederhana: Player vs CPU, dengan 3 kartu komunitas.
-
-Aturan:
-- Bandar memegang 3 kartu komunitas (terlihat semua) dan tidak ikut bertanding.
-  Player dan CPU masing-masing mendapat 2 kartu pribadi.
-- Hand yang dinilai = 2 kartu pribadi + 3 kartu komunitas.
-- Player memilih Stand (tidak menukar) atau Exchange (tukar kartu pribadi dengan dek).
-- Ranking: High Card, Pair, Two Pair, Three of a Kind, Straight, Flush.
-
-Semua print dan input ada di file ini. Logika game ada di paket game/.
-Jalankan dengan:  python main.py
-"""
-
 from game.dealer import tukar_kartu, tukar_kartu_cpu
 from game.deck import bagi_kartu, buat_dek, kocok_dek
 from game.evaluator import dapatkan_nama_kombo, evaluasi_hand
 from game.rounds import bandingkan_hand, cek_game_selesai, pemenang_akhir, perbarui_skor
+from game.tipe import Dek, Hand, Kartu, KartuKomunitas, KartuPemain
 
-JUMLAH_KOMUNITAS = 3   # kartu komunitas yang dipegang bandar
-JUMLAH_PRIBADI = 2     # kartu pribadi tiap pemain
-POIN_MENANG = 2        # poin yang membuat seseorang menang
-MAKS_RONDE = 3         # jumlah ronde maksimal
+JUMLAH_KOMUNITAS = 3   
+JUMLAH_KARTU_PEMAIN = 2    
+MAKS_RONDE = 3        
 
+GARIS = "=" * 32
 NAMA_NILAI = {11: "J", 12: "Q", 13: "K", 14: "A"}
-GARIS = "=" * 44
+NAMA_PEMENANG = {"pemain": "ANDA", "cpu": "CPU", "seri": "SERI"}
 
 
-# ---------- tampilan kartu ----------
-def format_kartu(kartu):
-    """(14, '♠') -> 'A♠'"""
-    # TODO
+def format_kartu(daftar_kartu: list[Kartu]) -> str:
+    """Daftar kartu -> '[A♠] [K♥] [7♦]'. Nilai 11-14 ditulis J, Q, K, A (lihat NAMA_NILAI)."""
+    
     raise NotImplementedError
 
 
-def format_kartu_list(daftar):
-    """Daftar kartu -> 'A♠  K♥  9♦'"""
-    # TODO
+def nama_kombo(hand: Hand) -> str:
+    """Hand (5 kartu) -> nama kombo, contoh 'Pair'."""
+    
     raise NotImplementedError
 
 
-def format_bernomor(daftar):
-    """Daftar kartu -> '[1] A♠  [2] K♥' supaya pemain tahu nomor yang harus diketik."""
-    # TODO
+def minta_pilihan(pesan: str, pilihan_valid: list[str]) -> str:
+    """Tanya pemain, ulangi sampai jawabannya salah satu dari `pilihan_valid`."""
+    
     raise NotImplementedError
 
 
-def nama_kombo_hand(pribadi, komunitas):
-    """Nama kombo dari 2 kartu pribadi + 3 kartu komunitas, contoh 'Pair'."""
-    # TODO
+def tampilkan_ronde(nomor: int, skor: tuple[int, int]) -> None:
+    """Nomor ronde beserta skor saat ini."""
+    
     raise NotImplementedError
 
 
-# ---------- input pemain ----------
-def minta_menu(judul, opsi):
-    """Tampilkan menu bernomor, ulangi sampai input valid.
-
-    Args:
-        judul: Teks judul menu.
-        opsi: List teks pilihan, ditampilkan sebagai 1., 2., dst.
-
-    Returns:
-        Nomor pilihan (mulai dari 1).
-    """
-    # TODO
+def tampilkan_meja(kartu_komunitas: KartuKomunitas, kartu_pemain: KartuPemain) -> None:
+    """Kartu bandar, kartu CPU (tertutup), dan kartu pemain beserta kombonya."""
+    
     raise NotImplementedError
 
 
-# ---------- giliran ----------
-def giliran_pemain(pribadi, komunitas, dek):
-    """Pemain memilih Stand atau Exchange. Mengembalikan (pribadi_baru, dek_sisa).
-
-    Alur menu (pakai minta_menu):
-    1. Pilih aksi: 1. Stand, 2. Exchange.
-    2. Jika Exchange: 1. Tukar kartu 1 (A♠), 2. Tukar kartu 2 (7♦),
-       3. Tukar keduanya, 4. Kembali (ulang ke langkah 1).
-    Setelah tukar, tampilkan kartu lama -> baru dan kombo saat ini.
-    """
-    # TODO
+def tampilkan_kartu_akhir(kartu_komunitas: KartuKomunitas, kartu_pemain: KartuPemain, kartu_cpu: KartuPemain) -> None:
+    """Buka semua kartu di akhir ronde, beserta kombo masing-masing."""
+    
     raise NotImplementedError
 
 
-def giliran_cpu(pribadi, komunitas, dek):
-    """CPU menukar otomatis. Mengembalikan (pribadi_baru, dek_sisa).
-
-    Tampilkan apakah CPU Stand atau Exchange (beserta jumlah kartu yang ditukar).
-    """
-    # TODO
+def giliran_pemain(kartu_pemain: KartuPemain, kartu_komunitas: KartuKomunitas, dek: Dek) -> tuple[KartuPemain, Dek]:
+    """Pemain memilih Tetap atau Tukar Kartu. Mengembalikan (pribadi_baru, dek_sisa)."""
+    
     raise NotImplementedError
 
 
-# ---------- satu ronde dan satu game ----------
-def mainkan_ronde(nomor):
-    """Mainkan satu ronde penuh. Mengembalikan 'pemain', 'cpu', atau 'seri'.
-
-    Alur:
-    1. Kocok dek, bagi 3 kartu komunitas, 2 kartu pribadi pemain, 2 kartu pribadi CPU.
-    2. Tampilkan kartu bandar, kartu pribadi pemain (bernomor), kartu CPU disembunyikan [?].
-    3. giliran_pemain, lalu giliran_cpu.
-    4. Evaluasi kedua hand, tampilkan adu hand, tentukan pemenang ronde.
-    """
-    # TODO
+def mainkan_ronde(nomor: int, skor: tuple[int, int]) -> tuple[int, int]:
+    """Mainkan satu ronde penuh. Mengembalikan skor baru (skor_pemain, skor_cpu)."""
+    
     raise NotImplementedError
 
 
-def mainkan_game():
-    """Mainkan satu game sampai selesai.
-
-    Tampilkan judul dan aturan singkat, ulangi ronde sampai cek_game_selesai,
-    perbarui skor tiap ronde, lalu tampilkan pemenang akhir.
-    """
-    # TODO
+def mainkan_game() -> str:
+    """Mainkan satu game sampai selesai. Returns: "1" Main Lagi, "2" Keluar."""
+    
     raise NotImplementedError
 
 
-def main():
-    """Loop utama: mainkan game, tanya 'Main lagi? (y/n)'. Tangani Ctrl+C / EOF dengan rapi."""
-    # TODO
-    raise NotImplementedError
-
-
-if __name__ == "__main__":
-    main()
+# ini biar PM, kalian member jgn menggatuk
+try:
+    pass
+except (KeyboardInterrupt, EOFError):
+    pass
