@@ -64,7 +64,7 @@ def cek_straight(hand: Hand) -> int | None:
     """
     sorted_value = sorted(nilai for nilai, _ in hand)
 
-    if len(set(sorted_value)) != len(sorted_value):
+    if len(set(sorted_value)) !=  len(sorted_value):
         return None
     if sorted_value == [2, 3, 4, 5, 14]:
         return 5
@@ -101,11 +101,10 @@ def evaluasi_hand(hand: Hand) -> HasilPenilaian:
     if straight is not None:
         return (3, [straight])
 
-
-    if pola[0] == 4 or (pola[0] >= 2 and pola[1] >= 2):
+    if pola[0] == 2 and pola[1] == 2:
         return (2, urut)
 
-    if pola[0] >= 2:
+    if pola[0] == 2:
         return (1, urut)
 
     return (0, urut)
@@ -123,5 +122,6 @@ def dapatkan_nama_kombo(ranking: int) -> str:
     Raises:
         ValueError: Jika ranking di luar 0-5.
     """
+
 
     return NAMA_KOMBO[ranking]
