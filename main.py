@@ -32,7 +32,6 @@ def minta_pilihan(pesan: str, pilihan_valid: list[str]) -> str:
 
 
 def tampilkan_ronde(nomor: int, skor: tuple[int, int]) -> None:
-    """Nomor ronde beserta skor saat ini."""
     print(f"\n{GARIS}")
     print(f"RONDE {nomor}/{MAKS_RONDE}  Anda {skor[0]} - {skor[1]} CPU")
     print(f"{GARIS}")
