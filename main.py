@@ -33,9 +33,10 @@ def minta_pilihan(pesan: str, pilihan_valid: list[str]) -> str:
 
 def tampilkan_ronde(nomor: int, skor: tuple[int, int]) -> None:
     """Nomor ronde beserta skor saat ini."""
-    
-    raise NotImplementedError
-
+    print(f"\n{GARIS}")
+    print(f"RONDE {nomor}/{MAKS_RONDE}  Anda {skor[0]} - {skor[1]} CPU")
+    print(f"{GARIS}")
+  
 
 def tampilkan_meja(kartu_komunitas: KartuKomunitas, kartu_pemain: KartuPemain) -> None:
     """Kartu bandar, kartu CPU (tertutup), dan kartu pemain beserta kombonya."""
