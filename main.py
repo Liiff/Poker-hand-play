@@ -36,16 +36,15 @@ def tampilkan_ronde(nomor: int, skor: tuple[int, int]) -> None:
 
 
 def tampilkan_meja(kartu_komunitas: KartuKomunitas, kartu_pemain: KartuPemain) -> None:
-    """Kartu bandar, kartu CPU (tertutup), dan kartu pemain beserta kombonya."""
+    print(f"\nBandar : {format_kartu(kartu_komunitas)}")
+    print(f"CPU    : {("[??] " * JUMLAH_KARTU_PEMAIN).strip()}")
+    print(f"Anda   : {format_kartu(kartu_pemain)}   ({nama_kombo(kartu_pemain + kartu_komunitas)})")
     
-    raise NotImplementedError
-
 
 def tampilkan_kartu_akhir(kartu_komunitas: KartuKomunitas, kartu_pemain: KartuPemain, kartu_cpu: KartuPemain) -> None:
     """Buka semua kartu di akhir ronde, beserta kombo masing-masing."""
     
     raise NotImplementedError
-
 
 def giliran_pemain(kartu_pemain: KartuPemain, kartu_komunitas: KartuKomunitas, dek: Dek) -> tuple[KartuPemain, Dek]:
     """Pemain memilih Tetap atau Tukar Kartu. Mengembalikan (pribadi_baru, dek_sisa)."""
