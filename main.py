@@ -43,8 +43,9 @@ def tampilkan_meja(kartu_komunitas: KartuKomunitas, kartu_pemain: KartuPemain) -
 
 def tampilkan_kartu_akhir(kartu_komunitas: KartuKomunitas, kartu_pemain: KartuPemain, kartu_cpu: KartuPemain) -> None:
     """Buka semua kartu di akhir ronde, beserta kombo masing-masing."""
-    
-    raise NotImplementedError
+    print(f"\nBandar : {format_kartu(kartu_komunitas)}")
+    print(f"Anda   : {format_kartu(kartu_pemain)}   ({nama_kombo(kartu_pemain + kartu_komunitas)})")
+    print(f"CPU    : {format_kartu(kartu_cpu)}   ({nama_kombo(kartu_cpu + kartu_komunitas)})")
 
 def giliran_pemain(kartu_pemain: KartuPemain, kartu_komunitas: KartuKomunitas, dek: Dek) -> tuple[KartuPemain, Dek]:
     """Pemain memilih Tetap atau Tukar Kartu. Mengembalikan (pribadi_baru, dek_sisa)."""
