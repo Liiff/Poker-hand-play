@@ -15,14 +15,12 @@ NAMA_PEMENANG = {"pemain": "ANDA", "cpu": "CPU", "seri": "SERI"}
 
 def format_kartu(daftar_kartu: list[Kartu]) -> str:
     """Daftar kartu -> '[A♠] [K♥] [7♦]'. Nilai 11-14 ditulis J, Q, K, A (lihat NAMA_NILAI)."""
-    
-    raise NotImplementedError
+    return " ".join(f"{NAMA_NILAI.get(nilai, nilai)}{suit} " for nilai, suit in daftar_kartu)
 
 
 def nama_kombo(hand: Hand) -> str:
     """Hand (5 kartu) -> nama kombo, contoh 'Pair'."""
-    
-    raise NotImplementedError
+    return dapatkan_nama_kombo(evaluasi_hand(hand)[0])
 
 
 def minta_pilihan(pesan: str, pilihan_valid: list[str]) -> str:
