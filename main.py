@@ -1,3 +1,5 @@
+import os
+
 from game.dealer import tukar_kartu, tukar_kartu_cpu
 from game.deck import bagi_kartu, buat_dek, kocok_dek
 from game.evaluator import dapatkan_nama_kombo, evaluasi_hand
@@ -103,12 +105,31 @@ def mainkan_ronde(nomor: int, skor: tuple[int, int]) -> tuple[int, int]:
 
 
 def mainkan_game() -> str:
-    
-    raise NotImplementedError
+    skor = (0, 0)
+    ronde = 0
+
+    while not cek_game_selesai(*skor, ronde):
+        skor = mainkan_ronde(ronde + 1, skor)
+        ronde += 1
+
+        input("\nTekan enter untuk lanjut...")
+        os.system('cls')
+
+    print(f"\n{GARIS}")
+    print(f"PERMAINAN SELESAI: Anda {skor[0]} - {skor[1]} CPU")
+    print(f"Pemenang: {NAMA_PEMENANG[pemenang_akhir(*skor)]}")
+    print(GARIS)
+    print("[1] Main lagi")
+    print("[2] Keluar")
+
+    return minta_pilihan("Pilih:", ["1", "2"])
 
 
-# ini biar PM, kalian member jgn menggatuk
 try:
-    pass
+    os.system('cls')
+    while mainkan_game() == "1":
+        os.system('cls')
 except (KeyboardInterrupt, EOFError):
-    pass
+    print()
+
+print("Terima kasih sudah bermain!")
