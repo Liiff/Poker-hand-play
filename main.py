@@ -4,7 +4,7 @@ from game.evaluator import dapatkan_nama_kombo, evaluasi_hand
 from game.rounds import bandingkan_hand, cek_game_selesai, pemenang_akhir, perbarui_skor
 from game.tipe import Dek, Hand, Kartu, KartuKomunitas, KartuPemain
 
-JUMLAH_KOMUNITAS = 3   
+JUMLAH_KARTU_KOMUNITAS = 3   
 JUMLAH_KARTU_PEMAIN = 2    
 MAKS_RONDE = 3        
 
@@ -47,20 +47,37 @@ def tampilkan_kartu_akhir(kartu_komunitas: KartuKomunitas, kartu_pemain: KartuPe
     print(f"Anda   : {format_kartu(kartu_pemain)}   ({nama_kombo(kartu_pemain + kartu_komunitas)})")
     print(f"CPU    : {format_kartu(kartu_cpu)}   ({nama_kombo(kartu_cpu + kartu_komunitas)})")
 
+
 def giliran_pemain(kartu_pemain: KartuPemain, kartu_komunitas: KartuKomunitas, dek: Dek) -> tuple[KartuPemain, Dek]:
     """Pemain memilih Tetap atau Tukar Kartu. Mengembalikan (pribadi_baru, dek_sisa)."""
-    
-    raise NotImplementedError
+    while True:
+        tampilkan_meja(kartu_komunitas, kartu_pemain)
+        print("\n[1] Tetap")
+        print("[2] Tukar Kartu")
+
+        if minta_pilihan("Pilih:", ["1", "2"]) == 1:
+            return kartu_pemain, dek
+
+        kartu_pertama = format_kartu([kartu_pemain[0]])
+        kartu_kedua = format_kartu([kartu_pemain[1]])
+
+        print(f"\n[1] {kartu_pertama}")
+        print(f"[2] {kartu_kedua}")
+        print("[3] Keduanya")
+        print("[0] Kembali")
+
+        pilihan = minta_pilihan("Tukar kartu:", ["0", "1", "2", "3"])
+
+        if pilihan != "0":
+            return tukar_kartu(kartu_pemain, dek, {"1": [0], "2": [1], "3": [0, 1]}[pilihan])
 
 
 def mainkan_ronde(nomor: int, skor: tuple[int, int]) -> tuple[int, int]:
-    """Mainkan satu ronde penuh. Mengembalikan skor baru (skor_pemain, skor_cpu)."""
     
     raise NotImplementedError
 
 
 def mainkan_game() -> str:
-    """Mainkan satu game sampai selesai. Returns: "1" Main Lagi, "2" Keluar."""
     
     raise NotImplementedError
 
