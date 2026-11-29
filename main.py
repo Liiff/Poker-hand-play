@@ -49,7 +49,6 @@ def tampilkan_kartu_akhir(kartu_komunitas: KartuKomunitas, kartu_pemain: KartuPe
 
 
 def giliran_pemain(kartu_pemain: KartuPemain, kartu_komunitas: KartuKomunitas, dek: Dek) -> tuple[KartuPemain, Dek]:
-    """Pemain memilih Tetap atau Tukar Kartu. Mengembalikan (pribadi_baru, dek_sisa)."""
     while True:
         tampilkan_meja(kartu_komunitas, kartu_pemain)
         print("\n[1] Tetap")
@@ -73,8 +72,34 @@ def giliran_pemain(kartu_pemain: KartuPemain, kartu_komunitas: KartuKomunitas, d
 
 
 def mainkan_ronde(nomor: int, skor: tuple[int, int]) -> tuple[int, int]:
-    
-    raise NotImplementedError
+    dek = kocok_dek(buat_dek())
+    kartu_komunitas, dek = bagi_kartu(dek, JUMLAH_KARTU_KOMUNITAS)
+    kartu_pemain, dek = bagi_kartu(dek, JUMLAH_KARTU_PEMAIN)
+    kartu_cpu, dek = bagi_kartu(dek, JUMLAH_KARTU_PEMAIN)
+
+    tampilkan_ronde(nomor, skor)
+    kartu_pemain, dek = giliran_pemain(kartu_pemain, kartu_komunitas, dek)
+
+    jumlah_dek_awal = len(dek)
+    kartu_cpu, dek = tukar_kartu_cpu(kartu_cpu, kartu_komunitas, dek)
+    kartu_ditukar = jumlah_dek_awal - len(dek)
+
+    match kartu_ditukar:
+        case 0:
+            print("CPU memilih tetap")
+        case _:
+            print(f"CPU menukar {kartu_ditukar} kartu")
+
+    pemenang = bandingkan_hand(
+        evaluasi_hand(kartu_pemain + kartu_komunitas),
+        evaluasi_hand(kartu_cpu + kartu_komunitas)
+    )
+
+    skor = perbarui_skor(*skor, pemenang)
+    tampilkan_kartu_akhir(kartu_komunitas, kartu_pemain, kartu_cpu)
+    print(f"\nPemenang ronde: {NAMA_PEMENANG[pemenang]}   (skor {skor[0]} - {skor[1]})")
+
+    return skor
 
 
 def mainkan_game() -> str:
