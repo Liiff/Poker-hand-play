@@ -51,6 +51,20 @@ def tentukan_jumlah_tukar(ranking: int) -> int:
 
 
 def pilih_kartu_untuk_dibuang(kartu_pemain: KartuPemain, komunitas: KartuKomunitas, jumlah: int) -> list[int]:
+    """Pilih kartu pribadi yang dibuang CPU: yang tunggal dan terendah.
+
+    Kartu pribadi yang nilainya sama dengan kartu lain di hand (pribadi atau
+    komunitas) ikut membentuk pair/three, jadi tidak boleh dibuang.
+
+    Args:
+        pribadi: Kartu pribadi CPU.
+        komunitas: Kartu komunitas yang dipegang bandar.
+        jumlah: Jumlah kartu yang ingin dibuang (hasil tentukan_jumlah_tukar).
+
+    Returns:
+        List indeks kartu pribadi (mulai dari 0) yang dibuang, terurut. Bisa lebih
+        pendek dari `jumlah`, atau kosong, jika kartu tunggalnya kurang.
+    """
     jumlah_kartu_dibuang = max(0, jumlah)
     if jumlah_kartu_dibuang == 0:
         return []
@@ -70,6 +84,15 @@ def pilih_kartu_untuk_dibuang(kartu_pemain: KartuPemain, komunitas: KartuKomunit
 
 
 def tukar_kartu_cpu(kartu_pemain: KartuPemain, komunitas: KartuKomunitas, dek: Dek) -> tuple[KartuPemain, Dek]:
+    """Penukaran otomatis oleh CPU.
+
+    Merangkai evaluasi_hand, tentukan_jumlah_tukar, pilih_kartu_untuk_dibuang,
+    dan tukar_kartu. Jika tidak ada kartu yang perlu ditukar, kartu dikembalikan
+    apa adanya (CPU memilih Stand).
+
+    Returns:
+        Tuple (pribadi_baru, dek_sisa).
+    """
     hand = kartu_pemain + komunitas
     ranking, _ = evaluasi_hand(hand)
     jumlah_kartu = tentukan_jumlah_tukar(ranking)
