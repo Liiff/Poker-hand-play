@@ -16,12 +16,10 @@ NAMA_PEMENANG = {"pemain": "ANDA", "cpu": "CPU", "seri": "SERI"}
 
 
 def format_kartu(daftar_kartu: list[Kartu]) -> str:
-    """Daftar kartu -> '[A♠] [K♥] [7♦]'. Nilai 11-14 ditulis J, Q, K, A (lihat NAMA_NILAI)."""
     return " ".join(f"{NAMA_NILAI.get(nilai, nilai)}{suit} " for nilai, suit in daftar_kartu)
 
 
 def nama_kombo(hand: Hand) -> str:
-    """Hand (5 kartu) -> nama kombo, contoh 'Pair'."""
     return dapatkan_nama_kombo(evaluasi_hand(hand)[0])
 
 
@@ -59,7 +57,7 @@ def giliran_pemain(kartu_pemain: KartuPemain, kartu_komunitas: KartuKomunitas, d
         print("\n[1] Tetap")
         print("[2] Tukar Kartu")
 
-        if minta_pilihan("Pilih:", ["1", "2"]) == 1:
+        if minta_pilihan("Pilih:", ["1", "2"]) == "1":
             return kartu_pemain, dek
 
         kartu_pertama = format_kartu([kartu_pemain[0]])
