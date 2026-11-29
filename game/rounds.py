@@ -7,17 +7,8 @@ from game.tipe import HasilPenilaian, Pemenang
 
 
 def bandingkan_hand(hasil_pemain: HasilPenilaian, hasil_cpu: HasilPenilaian) -> Pemenang:
-    """Bandingkan dua hasil evaluasi hand.
+    """Bandingkan dua hasil evaluasi. Return 'pemain', 'cpu', atau 'seri'."""
 
-    Args:
-        hasil_pemain: Hasil evaluasi_hand milik pemain.
-        hasil_cpu: Hasil evaluasi_hand milik CPU.
-
-    Returns:
-        "pemain" jika hand pemain lebih tinggi, "cpu" jika hand CPU lebih
-        tinggi, "seri" jika keduanya sama persis.
-    """
-    # Python membandingkan tuple secara berurutan: ranking dulu, baru list pembanding.
     if hasil_pemain > hasil_cpu:
         return "pemain"
     if hasil_cpu > hasil_pemain:
@@ -26,11 +17,8 @@ def bandingkan_hand(hasil_pemain: HasilPenilaian, hasil_cpu: HasilPenilaian) -> 
 
 
 def perbarui_skor(skor_pemain: int, skor_cpu: int, hasil: Pemenang) -> tuple[int, int]:
-    """Tambah 1 poin untuk pemenang ronde. Seri tidak menambah skor siapa pun.
+    """Tambah 1 poin untuk pemenang ronde. Seri tidak menambah skor."""
 
-    Returns:
-        Tuple (skor_pemain_baru, skor_cpu_baru).
-    """
     if hasil == "pemain":
         return skor_pemain + 1, skor_cpu
     if hasil == "cpu":
@@ -39,26 +27,14 @@ def perbarui_skor(skor_pemain: int, skor_cpu: int, hasil: Pemenang) -> tuple[int
 
 
 def cek_game_selesai(skor_pemain: int, skor_cpu: int, ronde: int) -> bool:
-    """Cek apakah game sudah berakhir.
+    """True jika ada yang mencapai 2 poin atau 3 ronde sudah dimainkan."""
 
-    Args:
-        skor_pemain: Skor pemain saat ini.
-        skor_cpu: Skor CPU saat ini.
-        ronde: Jumlah ronde yang SUDAH dimainkan.
-
-    Returns:
-        True jika ada yang mencapai 2 poin, atau 3 ronde sudah dimainkan.
-    """
     return skor_pemain >= 2 or skor_cpu >= 2 or ronde >= 3
 
 
 def pemenang_akhir(skor_pemain: int, skor_cpu: int) -> Pemenang:
-    """Tentukan pemenang akhir dari skor.
+    """Tentukan pemenang game dari skor: 'pemain', 'cpu', atau 'seri'."""
 
-    Returns:
-        "pemain" jika skor pemain lebih banyak, "cpu" jika skor CPU lebih
-        banyak, "seri" jika skor sama.
-    """
     if skor_pemain > skor_cpu:
         return "pemain"
     if skor_cpu > skor_pemain:

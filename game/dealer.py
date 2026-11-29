@@ -13,16 +13,9 @@ from game.tipe import Dek, KartuKomunitas, KartuPemain
 
 
 def tukar_kartu(kartu_pemain: KartuPemain, dek: Dek, indeks: list[int]) -> tuple[KartuPemain, Dek]:
-    """Ganti kartu pribadi pada indeks tertentu dengan kartu teratas dari dek.
+    """Ganti kartu pemain di indeks tertentu dengan kartu teratas dek.
+    Return (kartu_baru, dek_sisa)."""
 
-    Args:
-        pribadi: Kartu pribadi lama. Tidak boleh diubah.
-        dek: Dek sisa. Tidak boleh diubah.
-        indeks: Indeks kartu pribadi yang diganti (mulai dari 0).
-
-    Returns:
-        Tuple (pribadi_baru, dek_sisa). Posisi kartu yang tidak diganti tetap.
-    """
     kartu_baru = list(kartu_pemain)
     dek_sisa = list(dek)
 
@@ -34,14 +27,9 @@ def tukar_kartu(kartu_pemain: KartuPemain, dek: Dek, indeks: list[int]) -> tuple
 
 
 def tentukan_jumlah_tukar(ranking: int) -> int:
-    """Tentukan berapa kartu pribadi yang ingin ditukar CPU berdasarkan ranking hand-nya.
+    """Tentukan berapa kartu yang ditukar CPU berdasarkan ranking hand-nya.
+    High Card/Pair -> 2, Two Pair -> 1, Straight/Flush -> 0."""
 
-    Tabel: High Card (0) -> 2, Pair (1) -> 2, Two Pair (2) -> 1,
-    Three of a Kind (3), Straight (4), Flush (5) -> 0.
-
-    Returns:
-        0, 1, atau 2.
-    """
     if ranking == 0 or ranking == 1:
         return 2
     elif ranking == 2:
@@ -51,20 +39,9 @@ def tentukan_jumlah_tukar(ranking: int) -> int:
 
 
 def pilih_kartu_untuk_dibuang(kartu_pemain: KartuPemain, komunitas: KartuKomunitas, jumlah: int) -> list[int]:
-    """Pilih kartu pribadi yang dibuang CPU: yang tunggal dan terendah.
+    """Pilih indeks kartu CPU yang dibuang: kartu tunggal (tidak berpasangan
+    dengan kartu lain) dengan nilai terendah."""
 
-    Kartu pribadi yang nilainya sama dengan kartu lain di hand (pribadi atau
-    komunitas) ikut membentuk pair/three, jadi tidak boleh dibuang.
-
-    Args:
-        pribadi: Kartu pribadi CPU.
-        komunitas: Kartu komunitas yang dipegang bandar.
-        jumlah: Jumlah kartu yang ingin dibuang (hasil tentukan_jumlah_tukar).
-
-    Returns:
-        List indeks kartu pribadi (mulai dari 0) yang dibuang, terurut. Bisa lebih
-        pendek dari `jumlah`, atau kosong, jika kartu tunggalnya kurang.
-    """
     jumlah_kartu_dibuang = max(0, jumlah)
     if jumlah_kartu_dibuang == 0:
         return []
@@ -78,21 +55,17 @@ def pilih_kartu_untuk_dibuang(kartu_pemain: KartuPemain, komunitas: KartuKomunit
         for indeks, (nilai, _) in enumerate(kartu_pemain)
         if jumlah_kemunculan[nilai] == 1
     ]
+    
     kartu_tunggal.sort()
     indeks_dibuang = [indeks for _, indeks in kartu_tunggal[:jumlah_kartu_dibuang]]
+
     return sorted(indeks_dibuang)
 
 
 def tukar_kartu_cpu(kartu_pemain: KartuPemain, komunitas: KartuKomunitas, dek: Dek) -> tuple[KartuPemain, Dek]:
-    """Penukaran otomatis oleh CPU.
+    """Penukaran otomatis CPU: evaluasi hand, tentukan jumlah, pilih kartu,
+    lalu tukar. Jika tidak perlu tukar, CPU tetap (stand)."""
 
-    Merangkai evaluasi_hand, tentukan_jumlah_tukar, pilih_kartu_untuk_dibuang,
-    dan tukar_kartu. Jika tidak ada kartu yang perlu ditukar, kartu dikembalikan
-    apa adanya (CPU memilih Stand).
-
-    Returns:
-        Tuple (pribadi_baru, dek_sisa).
-    """
     hand = kartu_pemain + komunitas
     ranking, _ = evaluasi_hand(hand)
     jumlah_kartu = tentukan_jumlah_tukar(ranking)
