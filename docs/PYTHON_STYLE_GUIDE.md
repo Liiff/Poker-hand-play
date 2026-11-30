@@ -21,7 +21,6 @@ Panduan singkat gaya penulisan kode Python untuk project tim ini, Ambil yang pen
 
 Aturan tambahan:
 - Nama variabel harus deskriptif. Hindari `x`, `tmp`, `data2`, kecuali untuk loop singkat (`i`, `j`).
-- Variabel yang berisi nilai boolean harus berawalan `is_`, `has_`, `can_` (contoh: `is_active = True`).
 
 ## 3. Spasi dalam Ekspresi
 
