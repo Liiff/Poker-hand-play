@@ -1,4 +1,4 @@
-"""Penukaran kartu pribadi: oleh Player (validasi + penggantian) dan oleh CPU (otomatis).
+"""Penukaran kartu pribadi: oleh Player (penggantian) dan oleh CPU (otomatis).
 
 Aturan modul ini:
 - TIDAK boleh memakai print atau input.
