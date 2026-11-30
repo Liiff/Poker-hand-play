@@ -10,5 +10,5 @@ KartuPemain = list[Kartu]                # 2 kartu milik satu pemain (Player ata
 KartuKomunitas = list[Kartu]             # 3 kartu yang dipegang bandar (terlihat semua), dipakai bersama
 Hand = list[Kartu]                       # 5 kartu yang dinilai (pribadi + komunitas)
 Dek = list[Kartu]                        # sisa kartu yang belum dibagi
-HasilPenilaian = tuple[int, list[int]]   # (ranking 0-5, [nilai pembanding])
+HasilPenilaian = tuple[int, list[int]]   # (ranking 0-4, [nilai pembanding])
 Pemenang = str                           # "pemain", "cpu", "seri"
