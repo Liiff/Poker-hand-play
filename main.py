@@ -29,7 +29,7 @@ def minta_pilihan(pesan: str, pilihan_valid: list[str]) -> str:
         if jawaban in pilihan_valid:
             return jawaban
 
-        print(f"Pilihan tidak valid.")
+        print("Pilihan tidak valid.")
 
 
 def tampilkan_ronde(nomor: int, skor: tuple[int, int]) -> None:
