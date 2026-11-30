@@ -10,8 +10,9 @@ Hanya ada 5 ranking:
 
 Kombinasi di luar daftar tidak ada. Hand yang secara fisik lebih kuat dihitung
 sebagai ranking tertinggi yang masih memenuhi syarat:
-- Full House dan Four of a Kind -> Three of a Kind
 - Straight Flush dan Royal Flush -> Flush
+- Full House dan Four of a Kind -> Two Pair
+- Three of a Kind -> Pair
 """
 
 from game.tipe import Hand, HasilPenilaian
@@ -47,7 +48,7 @@ def cek_straight(hand: Hand) -> int | None:
 
     sorted_value = sorted(nilai for nilai, _ in hand)
 
-    if len(set(sorted_value)) !=  len(sorted_value):
+    if len(set(sorted_value)) != len(sorted_value):
         return None
     if sorted_value == [2, 3, 4, 5, 14]:
         return 5
