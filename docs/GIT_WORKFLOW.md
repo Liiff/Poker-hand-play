@@ -18,7 +18,6 @@ Tim memakai alur sederhana: satu branch utama (`main`) dan branch kerja yang dib
 
 - Huruf kecil, kata dipisah tanda hubung (`-`), tanpa spasi.
 - Singkat tapi jelas menggambarkan isi.
-- Menggunakan bahasa inggris
 - Contoh:
   - `feature/card-deck`
   - `feature/card-shuffle`
@@ -43,15 +42,8 @@ Memakai [Conventional Commits](https://www.conventionalcommits.org/):
 | `feat` | Menambah fitur baru |
 | `fix` | Memperbaiki bug |
 | `docs` | Perubahan dokumentasi |
-| `style` | Perubahan format (spasi, titik koma), tanpa mengubah logika |
 | `refactor` | Merapikan kode tanpa menambah fitur atau memperbaiki bug |
-| `test` | Menambah atau memperbaiki test |
 
-### Aturan penulisan
-
-- Tulis dalam bentuk perintah/aksi: "tambah", "perbaiki", "hapus".
-- Satu commit untuk satu perubahan logis. Jangan campur banyak hal sekaligus.
-- Gunakan bahasa indonesia
 
 ### Contoh
 
@@ -82,7 +74,7 @@ git push -u origin feature/nama-fitur
 # 5. Buka Pull Request ke main lewat GitHub
 ```
 
-Kalau `main` sudah berubah saat kamu masih mengerjakan, ambil perubahan terbarunya dulu agar konflik dapat terdeteksi:
+Kalau `main` sudah berubah saat masih mengerjakan, ambil perubahan terbarunya dulu agar konflik dapat terdeteksi:
 
 ```bash
 git checkout feature/nama-fitur
@@ -95,10 +87,10 @@ Semua perubahan masuk ke `main` lewat Pull Request (PR).
 
 ### Sebelum membuka PR
 
-- [ ] Branch sudah memakai kode `main` terbaru
-- [ ] Kode berjalan tanpa error di komputer sendiri
-- [ ] Pesan commit sesuai format
-- [ ] Tidak ada file yang tidak perlu (file sementara, `.env`, `__pycache__`, dst)
+- Branch sudah memakai kode `main` terbaru
+- Kode berjalan tanpa error di komputer sendiri
+- Pesan commit sesuai format
+- Tidak ada file yang tidak perlu (file sementara, `.env`, `__pycache__`, dst)
 
 ### Isi PR
 
@@ -109,20 +101,3 @@ Semua perubahan masuk ke `main` lewat Pull Request (PR).
 
 - Boleh langsung di-merge sendiri jika perubahan kecil dan sudah dicek.
 - Setelah merge, hapus branch yang sudah selesai.
-
-## 5. Aturan Penting
-
-1. **Jangan push langsung ke `main`.** Pastikan lewat PR.
-2. **Jangan `git push --force` ke `main`.** Force push hanya boleh di branch pribadimu sendiri.
-3. **Satu branch untuk satu tugas.** Jangan menumpuk banyak fitur dalam satu branch.
-4. **Commit kecil dan sering** lebih baik daripada satu commit besar di akhir.
-5. **Jangan commit data sensitif** seperti password, token, atau API key. Gunakan `.env` dan masukkan ke `.gitignore`.
-6. **Selesaikan konflik dengan teliti.** Kalau ragu, tanya orang yang terakhir mengubah file tersebut.
-
-## 6. Pengaturan Repository yang Disarankan
-
-Di GitHub: **Settings > Branches > Add branch ruleset** untuk `main`:
-
-- Aktifkan **Require a pull request before merging**.
-- Biarkan jumlah approval wajib di **0** (sesuai aturan tim saat ini).
-- Aktifkan **Automatically delete head branches** agar branch lama terhapus setelah merge.

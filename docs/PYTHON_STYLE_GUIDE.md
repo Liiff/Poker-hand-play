@@ -17,7 +17,6 @@ Panduan singkat gaya penulisan kode Python untuk project tim ini, Ambil yang pen
 | Class | `PascalCase` | `UserAccount` |
 | Konstanta | `UPPER_SNAKE_CASE` | `MAX_RETRY = 3` |
 | Modul / file | `snake_case` | `user_service.py` |
-| Atribut/method internal | awalan `_` | `_cache` |
 
 Aturan tambahan:
 - Nama variabel harus deskriptif. Hindari `x`, `tmp`, `data2`, kecuali untuk loop singkat (`i`, `j`).
