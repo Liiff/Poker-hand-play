@@ -46,14 +46,14 @@ def cek_straight(hand: Hand) -> int | None:
     """Return nilai tertinggi straight, atau None jika bukan.
     A-2-3-4-5 sah dan dihitung terendah (tertinggi = 5)."""
 
-    sorted_value = sorted(nilai for nilai, _ in hand)
+    nilai_terurut = sorted(nilai for nilai, _ in hand)
 
-    if len(set(sorted_value)) != len(sorted_value):
+    if len(set(nilai_terurut)) != len(nilai_terurut):
         return None
-    if sorted_value == [2, 3, 4, 5, 14]:
+    if nilai_terurut == [2, 3, 4, 5, 14]:
         return 5
-    if sorted_value[-1] - sorted_value[0] == 4:
-        return sorted_value[-1]
+    if nilai_terurut[-1] - nilai_terurut[0] == 4:
+        return nilai_terurut[-1]
     return None
 
 
