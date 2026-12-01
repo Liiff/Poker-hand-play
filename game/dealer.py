@@ -25,7 +25,6 @@ def tukar_kartu(kartu_pemain: KartuPemain, dek: Dek, indeks: list[int]) -> tuple
     return kartu_baru, dek_sisa
 
 
-
 def tentukan_jumlah_tukar(ranking: int) -> int:
     """Tentukan berapa kartu yang ditukar CPU berdasarkan ranking hand-nya.
     High Card/Pair -> 2, Two Pair -> 1, Straight/Flush -> 0."""
@@ -77,7 +76,6 @@ def tukar_kartu_cpu(kartu_pemain: KartuPemain, komunitas: KartuKomunitas, dek: D
         kartu_pemain,
         komunitas, 
         jumlah_kartu 
-        
     )
 
     if not indeks_dibuang:
