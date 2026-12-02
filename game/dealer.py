@@ -16,8 +16,8 @@ def tukar_kartu(kartu_pemain: KartuPemain, dek: Dek, indeks: list[int]) -> tuple
     """Ganti kartu pemain di indeks tertentu dengan kartu teratas dek.
     Return (kartu_baru, dek_sisa)."""
 
-    kartu_baru = list(kartu_pemain)
-    dek_sisa = list(dek)
+    kartu_baru = kartu_pemain.copy()
+    dek_sisa = dek.copy()
 
     for i in indeks:
         kartu_baru[i] = dek_sisa.pop(0)
