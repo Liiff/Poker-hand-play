@@ -1,9 +1,9 @@
-def tampilkan_biodata():
+def tampilkan_biodata() -> None:
     pass
 
-def tampilkan_panduan_bermain():
+def tampilkan_panduan_bermain() -> None:
     pass
 
-def tampilkan_aturan_bermain():
+def tampilkan_aturan_bermain() -> None:
     pass
 
