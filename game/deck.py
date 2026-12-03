@@ -28,7 +28,7 @@ def kocok_dek(dek: Dek) -> Dek:
 
 
 def bagi_kartu(dek: Dek, jumlah_kartu: int) -> tuple[list[Kartu], Dek]:
-    """Ambil kartu teratas sebanyak jumlah_kartu. Return (kartu_diambil, dek_sisa)."""
+    """Ambil kartu teratas sebanyak jumlah_kartu."""
     
     dek_sisa = dek.copy()
     hand = dek_sisa[:jumlah_kartu]
