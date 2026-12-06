@@ -5,6 +5,7 @@ from game.deck import bagi_kartu, buat_dek, kocok_dek
 from game.evaluator import dapatkan_nama_kombo, evaluasi_hand
 from game.rounds import bandingkan_hand, cek_game_selesai, pemenang_akhir, perbarui_skor
 from game.tipe import Dek, Hand, Kartu, KartuKomunitas, KartuPemain
+from menu import tampilkan_biodata, tampilkan_panduan_bermain, tampilkan_aturan_bermain
 
 JUMLAH_KARTU_KOMUNITAS = 3   
 JUMLAH_KARTU_PEMAIN = 2    
@@ -87,11 +88,10 @@ def mainkan_ronde(nomor: int, skor: tuple[int, int]) -> tuple[int, int]:
     kartu_cpu, dek = tukar_kartu_cpu(kartu_cpu, kartu_komunitas, dek)
     kartu_ditukar = jumlah_dek_awal - len(dek)
 
-    match kartu_ditukar:
-        case 0:
-            print("CPU memilih tetap")
-        case _:
-            print(f"CPU menukar {kartu_ditukar} kartu")
+    if kartu_ditukar == 0:
+        print("\nCPU memilih tetap")
+    else:
+        print(f"\nCPU menukar {kartu_ditukar} kartu")
 
     pemenang = bandingkan_hand(
         evaluasi_hand(kartu_pemain + kartu_komunitas),
@@ -121,15 +121,42 @@ def mainkan_game() -> str:
     print(f"Pemenang: {NAMA_PEMENANG[pemenang_akhir(*skor)]}")
     print(GARIS)
     print("[1] Main lagi")
-    print("[2] Keluar")
+    print("[0] Menu utama")
+    
+    return minta_pilihan("Pilih:", ["1", "0"])
 
-    return minta_pilihan("Pilih:", ["1", "2"])
+
+def menu_utama() -> None:
+    while True:
+        os.system('cls')
+        print(GARIS)
+        print("POKER HAND PLAY".center(len(GARIS)))
+        print(GARIS)
+        print("[1] Mulai Game")
+        print("[2] Panduan Bermain")
+        print("[3] Aturan Bermain")
+        print("[4] Informasi Pengembang")
+        print("[0] Keluar")
+
+        pilihan = minta_pilihan("Pilih:", ["1", "2", "3", "4", "0"])
+
+        match pilihan:
+            case "1":
+                os.system('cls')
+                while mainkan_game() == "1":
+                    os.system('cls')
+            case "2":
+                tampilkan_panduan_bermain()
+            case "3":
+                tampilkan_aturan_bermain()
+            case "4":
+                tampilkan_biodata()
+            case _:
+                return
 
 
 try:
-    os.system('cls')
-    while mainkan_game() == "1":
-        os.system('cls')
+    menu_utama()
 except (KeyboardInterrupt, EOFError):
     print()
 

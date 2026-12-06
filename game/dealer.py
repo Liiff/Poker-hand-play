@@ -37,9 +37,9 @@ def tentukan_jumlah_tukar(ranking: int) -> int:
         return 0
 
 
-def pilih_kartu_untuk_dibuang(kartu_pemain: KartuPemain, kartu_komunitas: KartuKomunitas, jumlah_kartu: int) -> list:
-    """Pilih indeks kartu CPU yang dibuang: kartu tunggal (tidak berpasangan
-        dengan kartu lain) dengan nilai terendah."""
+def pilih_kartu_untuk_dibuang(kartu_pemain: KartuPemain, kartu_komunitas: KartuKomunitas, jumlah_kartu: int) -> list[int]:
+    """Pilih indeks kartu CPU yang dibuang: kartu tunggal (tidak berpasangan dengan kartu lain) dengan nilai terendah."""
+    
     if jumlah_kartu <= 0:
         return []
 
@@ -55,7 +55,6 @@ def pilih_kartu_untuk_dibuang(kartu_pemain: KartuPemain, kartu_komunitas: KartuK
         if semua_nilai.count(nilai) == 1:
             kartu_tunggal.append((nilai, indeks))
 
-
     kartu_tunggal.sort()
     indeks_dibuang = []
     for data in kartu_tunggal[:jumlah_kartu]:
@@ -65,7 +64,10 @@ def pilih_kartu_untuk_dibuang(kartu_pemain: KartuPemain, kartu_komunitas: KartuK
     return indeks_dibuang
 
 
-def tukar_kartu_cpu(kartu_pemain: KartuPemain, kartu_komunitas: KartuKomunitas, dek: Dek) -> tuple:
+def tukar_kartu_cpu(kartu_pemain: KartuPemain, kartu_komunitas: KartuKomunitas, dek: Dek) -> tuple[KartuPemain, Dek]:
+    """Penukaran otomatis CPU: evaluasi hand, tentukan jumlah, pilih kartu, lalu tukar. 
+    Jika tidak perlu tukar, CPU tetap (stand)."""
+
     hand = kartu_pemain.copy()
     hand.extend(kartu_komunitas)
 

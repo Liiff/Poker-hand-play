@@ -2,6 +2,7 @@ import os
 
 
 def tampilkan_biodata() -> None:
+    os.system('cls')
     print("=" * 85)
     print("BIODATA KELOMPOK 4".center(85))
     print("=" * 85)
@@ -18,9 +19,11 @@ def tampilkan_biodata() -> None:
 
     print("-" * 85)
     input("\nTekan enter untuk kembali ke menu utama...")
+    os.system('cls')
 
 
 def tampilkan_panduan_bermain() -> None:
+    os.system('cls')
     print("=" * 85)
     print("\t\t\tPANDUAN BERMAIN POKER HAND PLAY")
     print("=" * 85)
@@ -50,9 +53,11 @@ def tampilkan_panduan_bermain() -> None:
     print("   hand Terkuat memenangkan Ronde")
 
     input("\nTekan enter untuk kembali ke menu utama...")
+    os.system('cls')
 
 
 def tampilkan_aturan_bermain() -> None:
+    os.system('cls')
     print("=" * 85)
     print("\t\t\tATURAN BERMAIN POKER HAND PLAY (1/2)")
     print("=" * 85)
@@ -116,3 +121,4 @@ def tampilkan_aturan_bermain() -> None:
     print()
 
     input("Tekan Enter untuk kembali ke menu utama...")
+    os.system('cls')
