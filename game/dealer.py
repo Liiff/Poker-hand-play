@@ -61,24 +61,23 @@ def pilih_kartu_untuk_dibuang(kartu_pemain: KartuPemain, komunitas: KartuKomunit
     return sorted(indeks_dibuang)
 
 
-def tukar_kartu_cpu(kartu_pemain: KartuPemain, komunitas: KartuKomunitas, dek: Dek) -> tuple[KartuPemain, Dek]:
-    """Penukaran otomatis CPU: evaluasi hand, tentukan jumlah, pilih kartu,
-    lalu tukar. Jika tidak perlu tukar, CPU tetap (stand)."""
+def tukar_kartu_cpu(kartu_pemain: KartuPemain, kartu_komunitas: KartuKomunitas, dek: Dek) -> tuple:
+    hand = kartu_pemain.copy()
+    hand.extend(kartu_komunitas)
 
-    hand = kartu_pemain + komunitas
-    ranking, _ = evaluasi_hand(hand)
+    hasil_evaluasi = evaluasi_hand(hand)
+    ranking = hasil_evaluasi[0]
     jumlah_kartu = tentukan_jumlah_tukar(ranking)
 
     if jumlah_kartu <= 0:
-        return kartu_pemain.copy(), dek.copy()
+        hasil = (kartu_pemain.copy(), dek.copy())
+        return hasil
 
-    indeks_dibuang = pilih_kartu_untuk_dibuang(
-        kartu_pemain,
-        komunitas, 
-        jumlah_kartu 
-    )
+    indeks_dibuang = pilih_kartu_untuk_dibuang(kartu_pemain, kartu_komunitas, jumlah_kartu)
 
-    if not indeks_dibuang:
-        return kartu_pemain.copy(), dek.copy()
-    
+    if len(indeks_dibuang) == 0:
+        hasil = (kartu_pemain.copy(), dek.copy())
+        return hasil
+
     return tukar_kartu(kartu_pemain, dek, indeks_dibuang)
+
