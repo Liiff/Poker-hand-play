@@ -42,7 +42,7 @@ def tampilkan_panduan_bermain() -> None:
     print("   CPU akan menukar kartu yang akan ditukar secara otomatis")
     print("")
     print("5. Lihat hasil ronde (showdown)")
-    print("   Semua Kartu dibuka dan kombinasip Kedua pihak dibandingkan")
+    print("   Semua Kartu dibuka dan kombinasi Kedua pihak dibandingkan")
     print("   hand Terkuat memenangkan Ronde")
 
     input("\nTekan enter untuk kembali ke menu utama.....")
