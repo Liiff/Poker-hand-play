@@ -37,28 +37,32 @@ def tentukan_jumlah_tukar(ranking: int) -> int:
         return 0
 
 
-def pilih_kartu_untuk_dibuang(kartu_pemain: KartuPemain, komunitas: KartuKomunitas, jumlah: int) -> list[int]:
+def pilih_kartu_untuk_dibuang(kartu_pemain: KartuPemain, kartu_komunitas: KartuKomunitas, jumlah_kartu: int) -> list:
     """Pilih indeks kartu CPU yang dibuang: kartu tunggal (tidak berpasangan
-    dengan kartu lain) dengan nilai terendah."""
-
-    jumlah_kartu_dibuang = max(0, jumlah)
-    if jumlah_kartu_dibuang == 0:
+        dengan kartu lain) dengan nilai terendah."""
+    if jumlah_kartu <= 0:
         return []
 
-    jumlah_kemunculan = {}
-    for nilai, _ in kartu_pemain + komunitas:
-        jumlah_kemunculan[nilai] = jumlah_kemunculan.get(nilai, 0) + 1
+    semua_nilai = []
+    for kartu in kartu_pemain:
+        semua_nilai.append(kartu[0])
+    for kartu in kartu_komunitas:
+        semua_nilai.append(kartu[0])
 
-    kartu_tunggal = [
-        (nilai, indeks)
-        for indeks, (nilai, _) in enumerate(kartu_pemain)
-        if jumlah_kemunculan[nilai] == 1
-    ]
-    
+    kartu_tunggal = []
+    for indeks in range(len(kartu_pemain)):
+        nilai = kartu_pemain[indeks][0]
+        if semua_nilai.count(nilai) == 1:
+            kartu_tunggal.append((nilai, indeks))
+
+
     kartu_tunggal.sort()
-    indeks_dibuang = [indeks for _, indeks in kartu_tunggal[:jumlah_kartu_dibuang]]
+    indeks_dibuang = []
+    for data in kartu_tunggal[:jumlah_kartu]:
+        indeks_dibuang.append(data[1])
 
-    return sorted(indeks_dibuang)
+    indeks_dibuang.sort()
+    return indeks_dibuang
 
 
 def tukar_kartu_cpu(kartu_pemain: KartuPemain, komunitas: KartuKomunitas, dek: Dek) -> tuple[KartuPemain, Dek]:
