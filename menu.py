@@ -39,7 +39,7 @@ def tampilkan_panduan_bermain() -> None:
     print("   [0] Kembali (batal)")
     print("")
     print("4. Tunggu CPU.")
-    print("   CPU akan menukar kartu yang akan ditukar otomati")
+    print("   CPU akan menukar kartu yang akan ditukar secara otomatis")
     print("")
     print("5. Lihat hasil ronde (showdown)")
     print("   Semua Kartu dibuka dan kombinasip Kedua pihak dibandingkan")
@@ -48,4 +48,3 @@ def tampilkan_panduan_bermain() -> None:
     input("\nTekan enter untuk kembali ke menu utama.....")
 def tampilkan_aturan_bermain() -> None:
     pass
-tampilkan_panduan_bermain()
