@@ -3,33 +3,33 @@ Aturan modul ini:
 TIDAK boleh memakai print atau input.
 Hasil ronde selalu salah satu dari "pemain", "cpu", atau "seri".
 """
-from game.tipe import HasilPenilaian, Pemenang
+from game.tipe import HasilEvaluasi, Pemenang
 
 
-def bandingkan_hand(hasil_pemain: HasilPenilaian, hasil_cpu: HasilPenilaian) -> Pemenang:
+def bandingkan_hand(evaluasi_pemain: HasilEvaluasi, evaluasi_cpu: HasilEvaluasi) -> Pemenang:
     """Bandingkan dua hasil evaluasi. Return 'pemain', 'cpu', atau 'seri'."""
 
-    if hasil_pemain > hasil_cpu:
+    if evaluasi_pemain > evaluasi_cpu:
         return "pemain"
-    if hasil_cpu > hasil_pemain:
+    if evaluasi_cpu > evaluasi_pemain:
         return "cpu"
     return "seri"
 
 
-def perbarui_skor(skor_pemain: int, skor_cpu: int, hasil: Pemenang) -> tuple[int, int]:
+def perbarui_skor(skor_pemain: int, skor_cpu: int, pemenang_ronde: Pemenang) -> tuple[int, int]:
     """Tambah 1 poin untuk pemenang ronde. Seri tidak menambah skor."""
 
-    if hasil == "pemain":
+    if pemenang_ronde == "pemain":
         return skor_pemain + 1, skor_cpu
-    if hasil == "cpu":
+    if pemenang_ronde == "cpu":
         return skor_pemain, skor_cpu + 1
     return skor_pemain, skor_cpu
 
 
-def cek_game_selesai(skor_pemain: int, skor_cpu: int, ronde: int) -> bool:
+def cek_game_selesai(skor_pemain: int, skor_cpu: int, ronde_dimainkan: int) -> bool:
     """True jika ada yang mencapai 2 poin atau 3 ronde sudah dimainkan."""
 
-    return skor_pemain >= 2 or skor_cpu >= 2 or ronde >= 3
+    return skor_pemain >= 2 or skor_cpu >= 2 or ronde_dimainkan >= 3
 
 
 def pemenang_akhir(skor_pemain: int, skor_cpu: int) -> Pemenang:
