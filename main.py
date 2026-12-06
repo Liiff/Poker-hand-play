@@ -4,7 +4,7 @@ from game.dealer import tukar_kartu, tukar_kartu_cpu
 from game.deck import bagi_kartu, buat_dek, kocok_dek
 from game.evaluator import dapatkan_nama_kombo, evaluasi_hand
 from game.rounds import bandingkan_hand, cek_game_selesai, pemenang_akhir, perbarui_skor
-from game.tipe import Dek, Hand, Kartu, KartuKomunitas, KartuPemain
+from game.tipe import Dek, Hand, Kartu, KartuKomunitas, KartuPribadi
 from menu import tampilkan_biodata, tampilkan_panduan_bermain, tampilkan_aturan_bermain
 
 JUMLAH_KARTU_KOMUNITAS = 3   
@@ -33,26 +33,26 @@ def minta_pilihan(pesan: str, pilihan_valid: list[str]) -> str:
         print("Pilihan tidak valid.")
 
 
-def tampilkan_ronde(nomor: int, skor: tuple[int, int]) -> None:
+def tampilkan_ronde(nomor_ronde: int, skor: tuple[int, int]) -> None:
     print(f"\n{GARIS}")
-    print(f"RONDE {nomor}/{MAKS_RONDE}  Anda {skor[0]} - {skor[1]} CPU")
+    print(f"RONDE {nomor_ronde}/{MAKS_RONDE}  Anda {skor[0]} - {skor[1]} CPU")
     print(f"{GARIS}")
   
 
-def tampilkan_meja(kartu_komunitas: KartuKomunitas, kartu_pemain: KartuPemain) -> None:
+def tampilkan_meja(kartu_komunitas: KartuKomunitas, kartu_pemain: KartuPribadi) -> None:
     print(f"\nBandar : {format_kartu(kartu_komunitas)}")
     print(f"CPU    : {("[??] " * JUMLAH_KARTU_PEMAIN).strip()}")
     print(f"Anda   : {format_kartu(kartu_pemain)}   ({nama_kombo(kartu_pemain + kartu_komunitas)})")
     
 
-def tampilkan_kartu_akhir(kartu_komunitas: KartuKomunitas, kartu_pemain: KartuPemain, kartu_cpu: KartuPemain) -> None:
+def tampilkan_kartu_akhir(kartu_komunitas: KartuKomunitas, kartu_pemain: KartuPribadi, kartu_cpu: KartuPribadi) -> None:
     """Buka semua kartu di akhir ronde, beserta kombo masing-masing."""
     print(f"\nBandar : {format_kartu(kartu_komunitas)}")
     print(f"Anda   : {format_kartu(kartu_pemain)}   ({nama_kombo(kartu_pemain + kartu_komunitas)})")
     print(f"CPU    : {format_kartu(kartu_cpu)}   ({nama_kombo(kartu_cpu + kartu_komunitas)})")
 
 
-def giliran_pemain(kartu_pemain: KartuPemain, kartu_komunitas: KartuKomunitas, dek: Dek) -> tuple[KartuPemain, Dek]:
+def giliran_pemain(kartu_pemain: KartuPribadi, kartu_komunitas: KartuKomunitas, dek: Dek) -> tuple[KartuPribadi, Dek]:
     while True:
         tampilkan_meja(kartu_komunitas, kartu_pemain)
         print("\n[1] Tetap")
@@ -75,23 +75,23 @@ def giliran_pemain(kartu_pemain: KartuPemain, kartu_komunitas: KartuKomunitas, d
             return tukar_kartu(kartu_pemain, dek, {"1": [0], "2": [1], "3": [0, 1]}[pilihan])
 
 
-def mainkan_ronde(nomor: int, skor: tuple[int, int]) -> tuple[int, int]:
+def mainkan_ronde(nomor_ronde: int, skor: tuple[int, int]) -> tuple[int, int]:
     dek = kocok_dek(buat_dek())
     kartu_komunitas, dek = bagi_kartu(dek, JUMLAH_KARTU_KOMUNITAS)
     kartu_pemain, dek = bagi_kartu(dek, JUMLAH_KARTU_PEMAIN)
     kartu_cpu, dek = bagi_kartu(dek, JUMLAH_KARTU_PEMAIN)
 
-    tampilkan_ronde(nomor, skor)
+    tampilkan_ronde(nomor_ronde, skor)
     kartu_pemain, dek = giliran_pemain(kartu_pemain, kartu_komunitas, dek)
 
     jumlah_dek_awal = len(dek)
     kartu_cpu, dek = tukar_kartu_cpu(kartu_cpu, kartu_komunitas, dek)
-    kartu_ditukar = jumlah_dek_awal - len(dek)
+    jumlah_ditukar = jumlah_dek_awal - len(dek)
 
-    if kartu_ditukar == 0:
+    if jumlah_ditukar == 0:
         print("\nCPU memilih tetap")
     else:
-        print(f"\nCPU menukar {kartu_ditukar} kartu")
+        print(f"\nCPU menukar {jumlah_ditukar} kartu")
 
     pemenang = bandingkan_hand(
         evaluasi_hand(kartu_pemain + kartu_komunitas),
@@ -107,11 +107,11 @@ def mainkan_ronde(nomor: int, skor: tuple[int, int]) -> tuple[int, int]:
 
 def mainkan_game() -> str:
     skor = (0, 0)
-    ronde = 0
+    ronde_dimainkan = 0
 
-    while not cek_game_selesai(*skor, ronde):
-        skor = mainkan_ronde(ronde + 1, skor)
-        ronde += 1
+    while not cek_game_selesai(*skor, ronde_dimainkan):
+        skor = mainkan_ronde(ronde_dimainkan + 1, skor)
+        ronde_dimainkan += 1
 
         input("\nTekan enter untuk lanjut...")
         os.system('cls')
