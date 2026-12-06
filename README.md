@@ -3,7 +3,6 @@
 Game kartu berbasis terminal (CLI) berbahasa Python bergaya poker sederhana. Pemain melawan CPU selama maksimal 3 ronde, dengan 3 kartu komunitas dari bandar dan 2 kartu pribadi untuk tiap pihak.
 
 > Project UAS mata kuliah **Pemrograman Berbasis Objek**
-> Dosen pengampu: **Wanvy Arifha Saputra, M. Kom.**
 
 ## Anggota Kelompok
 
