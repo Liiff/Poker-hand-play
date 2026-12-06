@@ -3,13 +3,12 @@ import os
 from game.dealer import tukar_kartu, tukar_kartu_cpu
 from game.deck import bagi_kartu, buat_dek, kocok_dek
 from game.evaluator import dapatkan_nama_kombo, evaluasi_hand
-from game.rounds import bandingkan_hand, cek_game_selesai, pemenang_akhir, perbarui_skor
+from game.rounds import MAKS_RONDE, bandingkan_hand, cek_game_selesai, pemenang_akhir, perbarui_skor
 from game.tipe import Dek, Hand, Kartu, KartuKomunitas, KartuPribadi
 from menu import tampilkan_biodata, tampilkan_panduan_bermain, tampilkan_aturan_bermain
 
 JUMLAH_KARTU_KOMUNITAS = 3   
-JUMLAH_KARTU_PEMAIN = 2    
-MAKS_RONDE = 3        
+JUMLAH_KARTU_PEMAIN = 2            
 
 GARIS = "=" * 32
 NAMA_NILAI = {11: "J", 12: "Q", 13: "K", 14: "A"}
