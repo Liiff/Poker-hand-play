@@ -33,7 +33,8 @@ def kelompokkan_nilai_kartu(hand: Hand) -> tuple[list[int], list[int]]:
 
     pola = [jumlah for jumlah, _ in kelompok]
     urut = [nilai for _, nilai in kelompok]
-    return pola, urut
+
+    return (pola, urut)
 
 
 def cek_flush(hand: Hand) -> bool:
