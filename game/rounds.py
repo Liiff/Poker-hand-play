@@ -3,7 +3,10 @@ Aturan modul ini:
 TIDAK boleh memakai print atau input.
 Hasil ronde selalu salah satu dari "pemain", "cpu", atau "seri".
 """
+
 from game.tipe import HasilEvaluasi, Pemenang
+
+MAKS_RONDE = 3
 
 
 def bandingkan_hand(evaluasi_pemain: HasilEvaluasi, evaluasi_cpu: HasilEvaluasi) -> Pemenang:
@@ -29,7 +32,7 @@ def perbarui_skor(skor_pemain: int, skor_cpu: int, pemenang_ronde: Pemenang) -> 
 def cek_game_selesai(skor_pemain: int, skor_cpu: int, ronde_dimainkan: int) -> bool:
     """True jika ada yang mencapai 2 poin atau 3 ronde sudah dimainkan."""
 
-    return skor_pemain >= 2 or skor_cpu >= 2 or ronde_dimainkan >= 3
+    return skor_pemain >= 2 or skor_cpu >= 2 or ronde_dimainkan >= MAKS_RONDE
 
 
 def pemenang_akhir(skor_pemain: int, skor_cpu: int) -> Pemenang:
