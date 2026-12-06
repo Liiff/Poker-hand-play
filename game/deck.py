@@ -31,8 +31,8 @@ def bagi_kartu(dek: Dek, jumlah_kartu: int) -> tuple[list[Kartu], Dek]:
     """Ambil kartu teratas sebanyak jumlah_kartu."""
     
     dek_sisa = dek.copy()
-    hand = dek_sisa[:jumlah_kartu]
+    kartu_dibagi = dek_sisa[:jumlah_kartu]
     del dek_sisa[:jumlah_kartu]
 
-    return hand, dek_sisa
+    return (kartu_dibagi, dek_sisa)
     
