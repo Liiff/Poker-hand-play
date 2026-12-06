@@ -15,7 +15,7 @@ sebagai ranking tertinggi yang masih memenuhi syarat:
 - Three of a Kind -> Pair
 """
 
-from game.tipe import Hand, HasilPenilaian
+from game.tipe import Hand, HasilEvaluasi
 
 NAMA_KOMBO = ["High Card", "Pair", "Two Pair", "Straight", "Flush"]
 
@@ -58,7 +58,7 @@ def cek_straight(hand: Hand) -> int | None:
     return None
 
 
-def evaluasi_hand(hand: Hand) -> HasilPenilaian:
+def evaluasi_hand(hand: Hand) -> HasilEvaluasi:
     """Nilai hand menjadi (ranking, [nilai_pembanding]).
     Ranking: 4 Flush, 3 Straight, 2 Two Pair, 1 Pair, 0 High Card.
     Hasilnya bisa langsung dibandingkan dengan > dan ==."""
@@ -68,8 +68,8 @@ def evaluasi_hand(hand: Hand) -> HasilPenilaian:
     straight = cek_straight(hand)
 
     if flush:
-        nilai = sorted((nilai for nilai, _ in hand), reverse=True)
-        return (4, nilai)
+        nilai_terurut = sorted((nilai for nilai, _ in hand), reverse=True)
+        return (4, nilai_terurut)
 
     if straight is not None:
         return (3, [straight])
