@@ -17,8 +17,34 @@ def tampilkan_biodata() -> None:
     input("\nTekan enter kembali ke menu utama...")
 
 def tampilkan_panduan_bermain() -> None:
-    pass
+    print("=" * 85)
+    print("\t\t\tPanduan Bermain Poker Hand Play")
+    print("=" * 85)
+    print()
+    print("Berikut adalah skema permainana dari poker hand play:")
+    print("1. Lihat Meja(Kartu dibagikan)")
+    print("   Bandar : 4♣️  J♦️  7♥️")
+    print("   CPU    : [??] [??]")
+    print("   Anda   : 6♠️  5♠️    (High Card)")
+    print("   Kombo Anda tampil di kanan kartu.")
+    print()
+    print("2. Pilih aksi")
+    print("   [1] Tetap")
+    print("   [2] Tukar Kartu")
+    print()
+    print("3. Jika Tukar, pilih kartunya")
+    print("   [1] kartu pertama")
+    print("   [2] kartu kedua")
+    print("   [3] keduanya")
+    print("   [0] Kembali (batal)")
+    print()
+    print("4. CPU menukar kartunya otomatis.")
+    print()
+    print("5. Showdown: semua kartu dibuka,")
+    print("   hand terkuat menang ronde.")
+    print()
+    print("6. Ketik angka menu lalu enter untuk tiap pilihan")
 
+    input("\nTekan enter untuk kembali ke menu utama.....")
 def tampilkan_aturan_bermain() -> None:
     pass
-
