@@ -37,21 +37,21 @@ def tentukan_jumlah_tukar(ranking: int) -> int:
         return 0
 
 
-def pilih_kartu_untuk_dibuang(kartu_pemain: KartuPribadi, kartu_komunitas: KartuKomunitas, jumlah_kartu: int) -> list[int]:
+def pilih_kartu_untuk_dibuang(kartu_cpu: KartuPribadi, kartu_komunitas: KartuKomunitas, jumlah_kartu: int) -> list[int]:
     """Pilih indeks kartu CPU yang dibuang: kartu tunggal (tidak berpasangan dengan kartu lain) dengan nilai terendah."""
     
     if jumlah_kartu <= 0:
         return []
 
     semua_nilai = []
-    for kartu in kartu_pemain:
+    for kartu in kartu_cpu:
         semua_nilai.append(kartu[0])
     for kartu in kartu_komunitas:
         semua_nilai.append(kartu[0])
 
     kartu_tunggal = []
-    for indeks_kartu in range(len(kartu_pemain)):
-        nilai = kartu_pemain[indeks_kartu][0]
+    for indeks_kartu in range(len(kartu_cpu)):
+        nilai = kartu_cpu[indeks_kartu][0]
         if semua_nilai.count(nilai) == 1:
             kartu_tunggal.append((nilai, indeks_kartu))
 
