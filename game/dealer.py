@@ -27,7 +27,7 @@ def tukar_kartu(kartu_pemain: KartuPribadi, dek: Dek, daftar_indeks: list[int]) 
 
 def tentukan_jumlah_tukar(ranking: int) -> int:
     """Tentukan berapa kartu yang ditukar CPU berdasarkan ranking hand-nya.
-    High Card/Pair -> 2, Two Pair -> 1, Straight/Flush -> 0."""
+    High Card/Pair tukar 2, Two Pair tukar 1, Straight/Flush tidak perlu ditukar."""
 
     if ranking == 0 or ranking == 1:
         return 2
