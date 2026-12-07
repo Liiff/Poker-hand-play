@@ -25,9 +25,9 @@ def nama_kombo(hand: Hand) -> str:
 
 def minta_pilihan(pesan: str, pilihan_valid: list[str]) -> str:
     while True:
-        jawaban = input(f"\n{pesan} ").strip()
-        if jawaban in pilihan_valid:
-            return jawaban
+        pilihan = input(f"\n{pesan} ").strip()
+        if pilihan in pilihan_valid:
+            return pilihan
 
         print("Pilihan tidak valid.")
 
@@ -52,13 +52,15 @@ def tampilkan_kartu_akhir(kartu_komunitas: KartuKomunitas, kartu_pemain: KartuPr
 
 
 def giliran_pemain(kartu_pemain: KartuPribadi, kartu_komunitas: KartuKomunitas, dek: Dek) -> tuple[KartuPribadi, Dek]:
+    daftar_indeks = {"1": [0], "2": [1], "3": [0, 1]}
+
     while True:
         tampilkan_meja(kartu_komunitas, kartu_pemain)
         print("\n[1] Tetap")
         print("[2] Tukar Kartu")
 
         if minta_pilihan("Pilih:", ["1", "2"]) == "1":
-            return kartu_pemain, dek
+            return (kartu_pemain, dek)
 
         kartu_pertama = format_kartu([kartu_pemain[0]])
         kartu_kedua = format_kartu([kartu_pemain[1]])
@@ -71,7 +73,7 @@ def giliran_pemain(kartu_pemain: KartuPribadi, kartu_komunitas: KartuKomunitas, 
         pilihan = minta_pilihan("Tukar kartu:", ["0", "1", "2", "3"])
 
         if pilihan != "0":
-            return tukar_kartu(kartu_pemain, dek, {"1": [0], "2": [1], "3": [0, 1]}[pilihan])
+            return tukar_kartu(kartu_pemain, dek, daftar_indeks[pilihan])
 
 
 def mainkan_ronde(nomor_ronde: int, skor: tuple[int, int]) -> tuple[int, int]:
