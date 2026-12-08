@@ -40,7 +40,7 @@ def tampilkan_ronde(nomor_ronde: int, skor: tuple[int, int]) -> None:
 
 def tampilkan_meja(kartu_komunitas: KartuKomunitas, kartu_pemain: KartuPribadi) -> None:
     print(f"\nBandar : {format_kartu(kartu_komunitas)}")
-    print(f"CPU    : {("[??] " * JUMLAH_KARTU_PEMAIN).strip()}")
+    print(f"CPU    : {("🃏 " * JUMLAH_KARTU_PEMAIN).strip() + ' Tertutup'}")
     print(f"Anda   : {format_kartu(kartu_pemain)}   ({nama_kombo(kartu_pemain + kartu_komunitas)})")
     
 
