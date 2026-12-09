@@ -14,7 +14,6 @@ def buat_dek() -> Dek:
     """Buat dek standar 52 kartu (nilai 2-14, 4 suit), tanpa kartu ganda."""
 
     dek = [(nilai, suit) for suit in ["♠️", "❤️", "♣️", "♦️"] for nilai in range(2, 15)]
-
     return dek
 
 
@@ -23,7 +22,6 @@ def kocok_dek(dek: Dek) -> Dek:
 
     dek_kocok = dek.copy()
     random.shuffle(dek_kocok)
-
     return dek_kocok
 
 
@@ -33,6 +31,5 @@ def bagi_kartu(dek: Dek, jumlah_kartu: int) -> tuple[list[Kartu], Dek]:
     dek_sisa = dek.copy()
     kartu_dibagi = dek_sisa[:jumlah_kartu]
     del dek_sisa[:jumlah_kartu]
-
     return (kartu_dibagi, dek_sisa)
     
