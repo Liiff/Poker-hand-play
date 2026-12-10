@@ -2,7 +2,7 @@
 
 Aturan modul ini:
 - TIDAK boleh memakai print atau input.
-- TIDAK boleh mengubah argumen aslinya. Kembalikan list baru.
+- TIDAK boleh mengubah argumen aslinya.
 """
 
 import random

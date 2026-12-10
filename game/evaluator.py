@@ -59,10 +59,6 @@ def cek_straight(hand: Hand) -> int | None:
 
 
 def evaluasi_hand(hand: Hand) -> HasilEvaluasi:
-    """Nilai hand menjadi (ranking, [nilai_pembanding]).
-    Ranking: 4 Flush, 3 Straight, 2 Two Pair, 1 Pair, 0 High Card.
-    Hasilnya bisa langsung dibandingkan dengan > dan ==."""
-
     pola, urut = kelompokkan_nilai_kartu(hand)
     flush = cek_flush(hand)
     straight = cek_straight(hand)
@@ -84,6 +80,4 @@ def evaluasi_hand(hand: Hand) -> HasilEvaluasi:
 
 
 def dapatkan_nama_kombo(ranking: int) -> str:
-    """Ubah ranking (0-4) menjadi nama kombo, misal 1 -> 'Pair'."""
-    
     return NAMA_KOMBO[ranking]
