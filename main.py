@@ -60,7 +60,7 @@ def giliran_pemain(kartu_pemain: KartuPribadi, kartu_komunitas: KartuKomunitas, 
         print("[2] Tukar Kartu")
 
         if minta_pilihan("Pilih:", ["1", "2"]) == "1":
-            return (kartu_pemain, dek)
+            return (kartu_pemain.copy(), dek.copy())
 
         kartu_pertama = format_kartu([kartu_pemain[0]])
         kartu_kedua = format_kartu([kartu_pemain[1]])
