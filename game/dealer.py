@@ -1,9 +1,9 @@
-"""Penukaran kartu pribadi: oleh Player (penggantian) dan oleh CPU (otomatis).
+"""Penukaran kartu pribadi: oleh Player dan cpu.
 
 Aturan modul ini:
 - TIDAK boleh memakai print atau input.
-- TIDAK boleh mengubah argumen aslinya. Kembalikan list baru.
-- Indeks kartu selalu dimulai dari 0 (kartu pribadi ke-1 = indeks 0).
+- TIDAK boleh mengubah argumen aslinya.
+- Indeks kartu selalu dimulai dari 0.
 - Yang boleh ditukar hanya kartu pribadi, dengan kartu dari dek. Kartu komunitas
   (dipegang bandar) tidak pernah ditukar.
 """

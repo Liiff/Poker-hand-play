@@ -1,8 +1,4 @@
-"""Alias tipe yang dipakai bersama oleh semua modul game/ dan main.py.
-
-Aturan gameplay: bandar memegang 3 kartu komunitas, Player dan CPU masing-masing
-mendapat 2 kartu pribadi. Hand yang dinilai = 2 kartu pribadi + 3 kartu komunitas.
-"""
+"""Alias tipe yang dipakai bersama oleh semua modul game/ dan main.py."""
 
 
 Kartu = tuple[int, str]                  # (nilai, suit), contoh (14, "♠") untuk A♠. Nilai 2-14.

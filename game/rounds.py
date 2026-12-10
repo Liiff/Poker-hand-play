@@ -1,4 +1,5 @@
 """Aturan ronde dan skor.
+
 Aturan modul ini:
 TIDAK boleh memakai print atau input.
 Hasil ronde selalu salah satu dari "pemain", "cpu", atau "seri".
