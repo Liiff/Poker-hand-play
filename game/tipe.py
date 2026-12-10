@@ -1,6 +1,6 @@
-"""Alias tipe yang dipakai bersama oleh semua modul game/ dan main.py."""
+"""Alias tipe yang dipakai bersama oleh semua modul game/ dan main.py. """
 
-
+ 
 Kartu = tuple[int, str]                  # (nilai, suit), contoh (14, "♠") untuk A♠. Nilai 2-14.
 KartuPribadi = list[Kartu]               # 2 kartu pribadi milik satu peserta (Player atau CPU)
 KartuKomunitas = list[Kartu]             # 3 kartu yang dipegang bandar (terlihat semua), dipakai bersama
