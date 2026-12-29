@@ -65,6 +65,15 @@ CPU membuang kartu tunggal (tidak berpasangan) dengan nilai terendah.
     └── rounds.py    # perbandingan hand, skor, akhir game
 ```
 
+## Pemanfaatan AI
+
+Project ini dikembangkan dengan bantuan AI:
+
+| No | Tools AI |
+|----|----------|
+| 1 | Claude |
+| 2 | ChatGPT |
+
 ## Repository
 
 https://github.com/Liiff/Poker-Hand-Play
